@@ -391,10 +391,10 @@ export default function App() {
         <section id="packages" className="section">
           <div className="container">
             <div className="section-header" data-reveal>
-              <span className="eyebrow">Tour Packages</span>
+              <span className="eyebrow">Build Your Own Travel Board · Collect Your Travel Cards</span>
               <h2 className="section-title">Upcoming Group Tours &amp; Popular Yatras</h2>
               <p className="section-desc">
-                Click any pinned Polaroid photo to inspect the tour details, or tap Phone / WhatsApp directly to enquire.
+                Pin your favourite destinations to your travel plan — click any Polaroid photo to inspect the yatra details, or tap Phone / WhatsApp directly to enquire.
               </p>
             </div>
 
@@ -404,7 +404,7 @@ export default function App() {
                   className="polaroid-card"
                   key={pkg.title}
                   data-reveal
-                  style={{ transitionDelay: `${idx * 80}ms` }}
+                  style={{ transitionDelay: `${[40, 180][idx % 2]}ms` }}
                 >
                   <span className="polaroid-pin" aria-hidden="true" />
                   <div className="polaroid-top">
@@ -462,7 +462,7 @@ export default function App() {
                   className="polaroid-card"
                   key={pkg.title}
                   data-reveal
-                  style={{ transitionDelay: `${(idx % 4) * 60}ms` }}
+                  style={{ transitionDelay: `${[0, 160, 70, 230, 120, 260, 50, 190][idx % 8]}ms` }}
                 >
                   <span className="polaroid-pin" aria-hidden="true" />
                   <div className="polaroid-top">

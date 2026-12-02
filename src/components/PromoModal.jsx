@@ -4,40 +4,26 @@ import { PhoneIcon, WhatsAppIcon } from './ContactIcons';
 import { SITE_CONFIG } from '../config';
 
 export default function PromoModal() {
-  const [activePopup, setActivePopup] = useState(null);
+  const sorted = [...SITE_CONFIG.promoPopups].sort((a, b) => a.priority - b.priority);
+
+  const [isOpen, setIsOpen] = useState(false);
+  const [idx, setIdx] = useState(0);
+  const [tearing, setTearing] = useState(false);
 
   useEffect(() => {
-    const sorted = [...SITE_CONFIG.promoPopups].sort((a, b) => a.priority - b.priority);
-
-    const getNextEligible = () => {
-      for (const item of sorted) {
-        try {
-          if (!sessionStorage.getItem(`sostt_popup_dismissed_${item.id}`)) {
-            return item;
-          }
-        } catch {
-          return item;
-        }
-      }
-      return null;
+    let triggered = false;
+    const openOnce = () => {
+      if (triggered || sorted.length === 0) return;
+      triggered = true;
+      setIsOpen(true);
     };
 
-    let shown = false;
-    const trigger = () => {
-      if (shown) return;
-      const next = getNextEligible();
-      if (next) {
-        shown = true;
-        setActivePopup(next);
-      }
-    };
-
-    const timer = window.setTimeout(trigger, 3500);
+    const timer = window.setTimeout(openOnce, 2200);
     const onScroll = () => {
       const docH = document.documentElement.scrollHeight - window.innerHeight;
-      if (docH > 0 && window.scrollY / docH >= 0.35) {
+      if (docH > 0 && window.scrollY / docH >= 0.25) {
         window.clearTimeout(timer);
-        trigger();
+        openOnce();
         window.removeEventListener('scroll', onScroll);
       }
     };
@@ -47,29 +33,34 @@ export default function PromoModal() {
       window.clearTimeout(timer);
       window.removeEventListener('scroll', onScroll);
     };
-  }, []);
+  }, [sorted.length]);
 
   useEffect(() => {
-    if (!activePopup) return;
+    if (!isOpen) return;
     const onKey = (e) => {
-      if (e.key === 'Escape') handleClose();
+      if (e.key === 'Escape') setIsOpen(false);
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, [activePopup]);
+  }, [isOpen]);
 
-  const handleClose = () => {
-    if (activePopup) {
-      try {
-        sessionStorage.setItem(`sostt_popup_dismissed_${activePopup.id}`, '1');
-      } catch {
-        // ignore storage errors
+  if (!isOpen || idx >= sorted.length) return null;
+
+  const activePopup = sorted[idx];
+  const nextPopup = sorted[idx + 1] || null;
+
+  const handleTear = () => {
+    if (tearing) return;
+    setTearing(true);
+    window.setTimeout(() => {
+      setTearing(false);
+      if (idx + 1 < sorted.length) {
+        setIdx((prev) => prev + 1);
+      } else {
+        setIsOpen(false);
       }
-    }
-    setActivePopup(null);
+    }, 460);
   };
-
-  if (!activePopup) return null;
 
   return (
     <div
@@ -78,52 +69,102 @@ export default function PromoModal() {
       aria-modal="true"
       aria-labelledby="promo-title"
       onClick={(e) => {
-        if (e.target === e.currentTarget) handleClose();
+        if (e.target === e.currentTarget) setIsOpen(false);
       }}
     >
-      <div className="promo-dialog">
-        <button
-          type="button"
-          className="promo-close"
-          onClick={handleClose}
-          aria-label="Close announcement"
-        >
-          <FaTimes aria-hidden="true" />
-        </button>
-        <span className="badge badge-red" style={{ marginBottom: 'var(--space-2)' }}>
-          {activePopup.badge}
-        </span>
-        <h2 id="promo-title" style={{ fontSize: 'var(--text-2xl)', marginBottom: '0.25rem' }}>
-          {activePopup.title}
-        </h2>
-        <p style={{ fontWeight: 700, color: 'var(--color-purple)', marginBottom: 'var(--space-2)' }}>
-          {activePopup.dates}
-        </p>
-        <p style={{ color: 'var(--color-ink-muted)', fontSize: 'var(--text-sm)', marginBottom: 0 }}>
-          {activePopup.hook}
-        </p>
-        <div className="icon-btn-group" style={{ marginTop: 'var(--space-4)' }}>
-          <a
-            href={`tel:${SITE_CONFIG.contact.phonePrimary}`}
-            className="icon-glass-btn"
-            aria-label="Call Now"
-            title="Call Now"
+      <div className="promo-calendar-stack">
+        {/* Next card peeking behind like a tear-off calendar pad */}
+        {nextPopup && (
+          <div className="promo-polaroid promo-polaroid-under" aria-hidden="true">
+            <div className="promo-tear-strip" />
+            <div className="promo-polaroid-body">
+              <div className="promo-polaroid-img">
+                <img src={nextPopup.image} alt="" width="400" height="240" />
+              </div>
+              <h3 className="polaroid-title">{nextPopup.title}</h3>
+            </div>
+          </div>
+        )}
+
+        {/* Active Tear-Away Polaroid Card */}
+        <div className={`promo-polaroid${tearing ? ' is-tearing' : ''}`}>
+          <button
+            type="button"
+            className="promo-tear-strip"
+            onClick={handleTear}
+            title={nextPopup ? 'Tear off to see next upcoming tour' : 'Tear off & close'}
           >
-            <PhoneIcon size={24} />
-          </a>
-          <a
-            href={SITE_CONFIG.buildWhatsAppUrl(activePopup.waReason)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="icon-glass-btn"
-            aria-label="WhatsApp Now"
-            title="WhatsApp Now"
+            <span className="promo-tear-dots" aria-hidden="true" />
+            <span>{nextPopup ? 'Tear off for next trip →' : 'Tear off & close ×'}</span>
+          </button>
+
+          <button
+            type="button"
+            className="promo-close"
+            onClick={() => setIsOpen(false)}
+            aria-label="Close announcement"
           >
-            <WhatsAppIcon size={24} />
-          </a>
+            <FaTimes aria-hidden="true" />
+          </button>
+
+          <div className="promo-polaroid-body">
+            <div className="promo-polaroid-top">
+              <span className="badge badge-red">{activePopup.badge}</span>
+              <span className="promo-page-num">
+                {idx + 1} / {sorted.length}
+              </span>
+            </div>
+
+            <div className="promo-polaroid-img">
+              <img
+                src={activePopup.image}
+                alt={activePopup.title}
+                width="460"
+                height="280"
+              />
+            </div>
+
+            <h2 id="promo-title" className="promo-polaroid-title">
+              {activePopup.title}
+            </h2>
+            <p className="promo-polaroid-dates">{activePopup.dates}</p>
+            <p className="promo-polaroid-hook">{activePopup.hook}</p>
+
+            <div className="promo-polaroid-footer">
+              <div className="card-actions" style={{ marginTop: 0 }}>
+                <a
+                  href={`tel:${SITE_CONFIG.contact.phonePrimary}`}
+                  className="action-pill action-pill-phone"
+                  aria-label="Call Now"
+                  title="Call Now"
+                >
+                  <span className="action-pill-icon"><PhoneIcon size={20} /></span>
+                  <span className="action-pill-label">Phone</span>
+                </a>
+                <a
+                  href={SITE_CONFIG.buildWhatsAppUrl(activePopup.waReason)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="action-pill action-pill-wa"
+                  aria-label="WhatsApp Now"
+                  title="WhatsApp Now"
+                >
+                  <span className="action-pill-icon"><WhatsAppIcon size={20} /></span>
+                  <span className="action-pill-label">WhatsApp</span>
+                </a>
+              </div>
+
+              <button
+                type="button"
+                className="promo-tear-btn"
+                onClick={handleTear}
+              >
+                {nextPopup ? 'Tear & Next →' : 'Close'}
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   );
 }
-

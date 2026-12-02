@@ -18,6 +18,7 @@ export const SITE_CONFIG = {
       badge: 'Upcoming · Limited Seats',
       title: 'Ujjain & Omkareshwar Yatra',
       dates: 'Mid / Late December 2026',
+      image: 'assets/images/hero-ujjain.jpg',
       hook: 'Comfortable AC luxury coach from Maharashtra with guided darshan.',
       waReason: 'Ujjain & Omkareshwar Yatra (Mid/Late December 2026)',
       priority: 1
@@ -27,6 +28,7 @@ export const SITE_CONFIG = {
       badge: 'Upcoming · Limited Seats',
       title: 'Nepal Yatra Special',
       dates: 'February 2027',
+      image: 'assets/images/hero-nepal.jpg',
       hook: 'Pashupatinath, Pokhara & Lumbini group tour with experienced tour managers.',
       waReason: 'Nepal Trip (February 2027)',
       priority: 2
