@@ -611,6 +611,9 @@ export default function App() {
           </div>
           <div className="footer-bottom">
             <span>&copy; 2026 Shree Om Sai Tours &amp; Travels. All rights reserved.</span>
+            <span>
+              For Digital Solutions call <a href="tel:+919967097251">+91 9967097251</a>
+            </span>
             <span>Maharashtra, India</span>
           </div>
         </div>

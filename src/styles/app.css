@@ -604,6 +604,32 @@ p {
   padding-block: var(--space-8);
 }
 
+@media (max-width: 899px) {
+  .hero-carousel,
+  .hero-slides {
+    height: auto;
+    min-height: 520px;
+  }
+  .hero-slide {
+    position: relative;
+    display: none;
+    min-height: 520px;
+    padding-bottom: 2.5rem;
+  }
+  .hero-slide.is-active {
+    display: flex;
+  }
+  .hero-slide-content {
+    padding-inline: 3rem;
+    padding-block: var(--space-6);
+  }
+  .hero-arrow {
+    width: 38px;
+    height: 38px;
+    font-size: 0.95rem;
+  }
+}
+
 .hero-slide-box {
   max-width: 640px;
   color: var(--color-surface);
@@ -667,27 +693,70 @@ p {
 }
 
 .hero-picnic-collage {
-  display: none;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  margin-top: var(--space-2);
+}
+
+.hero-picnic-polaroid {
+  position: relative;
+  width: clamp(92px, 27vw, 130px);
+  background: #FFFFFF;
+  padding: 6px 6px 8px;
+  border-radius: 3px;
+  box-shadow: 0 12px 24px rgba(11, 14, 17, 0.4);
+  flex-shrink: 0;
+}
+
+.hero-picnic-polaroid-1 {
+  transform: rotate(-6deg);
+  z-index: 1;
+}
+
+.hero-picnic-polaroid-2 {
+  transform: translateY(-6px) rotate(2deg);
+  z-index: 3;
+}
+
+.hero-picnic-polaroid-3 {
+  transform: rotate(6deg);
+  z-index: 2;
 }
 
 @media (min-width: 900px) {
   .hero-picnic-collage {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     height: 440px;
-    width: 100%;
+    margin-top: 0;
   }
-}
 
-.hero-picnic-polaroid {
-  position: absolute;
-  width: clamp(210px, 19vw, 255px);
-  background: #FFFFFF;
-  padding: 14px 14px 16px;
-  border-radius: 3px;
-  box-shadow: 0 20px 40px rgba(11, 14, 17, 0.45);
+  .hero-picnic-polaroid {
+    position: absolute;
+    width: clamp(210px, 19vw, 255px);
+    padding: 14px 14px 16px;
+    box-shadow: 0 20px 40px rgba(11, 14, 17, 0.45);
+  }
+
+  .hero-picnic-polaroid-1 {
+    left: 0;
+    top: 48px;
+    transform: rotate(-7deg);
+  }
+
+  .hero-picnic-polaroid-2 {
+    left: 50%;
+    top: 76px;
+    transform: translateX(-50%) rotate(2deg);
+  }
+
+  .hero-picnic-polaroid-3 {
+    right: 0;
+    top: 32px;
+    transform: rotate(7deg);
+  }
 }
 
 .hero-picnic-polaroid img {
@@ -700,34 +769,21 @@ p {
 
 .hero-picnic-polaroid span:not(.polaroid-pin) {
   display: block;
-  margin-top: 12px;
-  margin-bottom: 4px;
+  margin-top: 6px;
+  margin-bottom: 2px;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 0.85rem;
+  font-size: 0.65rem;
   color: var(--color-ink);
   text-align: center;
 }
 
-.hero-picnic-polaroid-1 {
-  left: 0;
-  top: 48px;
-  transform: rotate(-7deg);
-  z-index: 1;
-}
-
-.hero-picnic-polaroid-2 {
-  left: 50%;
-  top: 76px;
-  transform: translateX(-50%) rotate(2deg);
-  z-index: 3;
-}
-
-.hero-picnic-polaroid-3 {
-  right: 0;
-  top: 32px;
-  transform: rotate(7deg);
-  z-index: 2;
+@media (min-width: 900px) {
+  .hero-picnic-polaroid span:not(.polaroid-pin) {
+    margin-top: 12px;
+    margin-bottom: 4px;
+    font-size: 0.85rem;
+  }
 }
 
 .btn-light-outline {
@@ -1476,14 +1532,29 @@ p {
   z-index: 45;
   background-color: var(--color-purple);
   color: var(--color-surface);
-  padding: 0.65rem var(--container-pad);
+  padding: 0.55rem var(--container-pad);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: var(--space-3);
+  gap: 0.4rem var(--space-3);
   font-size: var(--text-sm);
   box-shadow: 0 -4px 16px rgba(20, 24, 28, 0.18);
+}
+
+@media (max-width: 640px) {
+  .promo-ribbon {
+    padding: 0.35rem 0.65rem;
+    font-size: 0.7rem;
+    line-height: 1.25;
+    gap: 0.3rem;
+  }
+  .bus-tour-fab,
+  .whatsapp-float {
+    bottom: 3.15rem;
+    width: 46px;
+    height: 46px;
+  }
 }
 
 .promo-ribbon a {
