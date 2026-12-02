@@ -15,6 +15,7 @@ import { MailIcon, PhoneIcon, WhatsAppIcon } from './components/ContactIcons';
 import CountUp from './components/CountUp';
 import EnquiryForm from './components/EnquiryForm';
 import HeroCarousel from './components/HeroCarousel';
+import PolaroidSpotlightModal from './components/PolaroidSpotlightModal';
 import PromoModal from './components/PromoModal';
 import ScrollWorldModal from './components/ScrollWorldModal';
 import { SITE_CONFIG } from './config';
@@ -79,52 +80,83 @@ const SERVICES = [
   }
 ];
 
+const FEATURED_PACKAGES = [
+  {
+    title: 'Ujjain & Omkareshwar Yatra',
+    region: 'Madhya Pradesh',
+    dates: 'Mid / Late December 2026',
+    badgeText: 'Upcoming · Limited Seats',
+    badgeClass: 'badge-red',
+    image: 'assets/images/hero-ujjain.jpg',
+    desc: 'Mahakaleshwar & Omkareshwar Jyotirlinga darshan by luxury AC coach from Maharashtra with guided temple visits.',
+    waReason: 'Ujjain & Omkareshwar Yatra (Mid/Late December 2026)'
+  },
+  {
+    title: 'Nepal Yatra Special',
+    region: 'Nepal',
+    dates: 'February 2027',
+    badgeText: 'Upcoming · Limited Seats',
+    badgeClass: 'badge-purple',
+    image: 'assets/images/hero-nepal.jpg',
+    desc: 'Pashupatinath Temple, Pokhara valley, and Lumbini spiritual & scenic group tour with experienced tour managers.',
+    waReason: 'Nepal Trip (February 2027)'
+  }
+];
+
 const CORE_PACKAGES = [
   {
     title: 'Ashtavinayak Yatra',
     region: 'Maharashtra',
+    image: 'assets/images/pkg-ashtavinayak.jpg',
     desc: 'Complete 8-Ganpati pilgrimage across Maharashtra with comfortable AC coach travel.',
     waReason: 'Ashtavinayak Yatra'
   },
   {
     title: 'Kashmir',
     region: 'North India',
+    image: 'assets/images/pkg-kashmir.jpg',
     desc: 'Srinagar, Gulmarg, Pahalgam & Sonamarg curated family and group itineraries.',
     waReason: 'Kashmir Tour Package'
   },
   {
     title: 'Rameshwaram',
     region: 'South India',
+    image: 'assets/images/pkg-rameshwaram.jpg',
     desc: 'Sacred South India temple circuit with Ramanathaswamy Temple darshan.',
     waReason: 'Rameshwaram Tour Package'
   },
   {
     title: 'Tirupati',
     region: 'Andhra Pradesh',
+    image: 'assets/images/pkg-tirupati.jpg',
     desc: 'Tirumala Balaji darshan packages with coordinated travel and stay.',
     waReason: 'Tirupati Tour Package'
   },
   {
     title: 'Kamakhya Temple (Assam)',
     region: 'Northeast India',
+    image: 'assets/images/pkg-kamakhya.jpg',
     desc: 'Guwahati & Northeast spiritual tour with experienced tour assistance.',
     waReason: 'Kamakhya Temple (Assam) Tour Package'
   },
   {
     title: 'Odisha',
     region: 'East India',
+    image: 'assets/images/pkg-odisha.jpg',
     desc: 'Jagannath Puri, Konark Sun Temple & Bhubaneswar heritage circuit.',
     waReason: 'Odisha Tour Package'
   },
   {
     title: 'Gujarat — Somnath & Dwarka',
     region: 'West India',
+    image: 'assets/images/pkg-gujarat.jpg',
     desc: 'Dwarkadhish, Somnath Jyotirlinga, and Saurashtra coastal pilgrimage.',
     waReason: 'Gujarat Somnath & Dwarka Tour Package'
   },
   {
     title: 'Varanasi',
     region: 'Uttar Pradesh',
+    image: 'assets/images/pkg-varanasi.jpg',
     desc: 'Kashi Vishwanath, Ganga Aarti, and Prayagraj / Ayodhya spiritual circuit.',
     waReason: 'Varanasi Tour Package'
   }
@@ -144,6 +176,7 @@ const AMENITIES = [
 export default function App() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [busModalOpen, setBusModalOpen] = useState(false);
+  const [selectedTour, setSelectedTour] = useState(null);
 
   useScrollReveal();
 
@@ -354,139 +387,123 @@ export default function App() {
           </div>
         </section>
 
-        {/* Tour Packages Section */}
+        {/* Tour Packages Section (Pinned Polaroid Gallery) */}
         <section id="packages" className="section">
           <div className="container">
             <div className="section-header" data-reveal>
               <span className="eyebrow">Tour Packages</span>
               <h2 className="section-title">Upcoming Group Tours &amp; Popular Yatras</h2>
               <p className="section-desc">
-                Reserve your seats early on our upcoming scheduled departures, or enquire for custom group dates.
+                Click any pinned Polaroid photo to inspect the tour details, or tap Phone / WhatsApp directly to enquire.
               </p>
             </div>
 
-            <div className="featured-tours-grid">
-              <article className="card card-featured-visual" data-reveal>
-                <div className="card-media">
-                  <img
-                    src="assets/images/hero-ujjain.jpg"
-                    alt="Ujjain and Omkareshwar riverfront temples at twilight"
-                    width="800"
-                    height="450"
-                    loading="lazy"
-                  />
-                  <span className="badge badge-red card-media-badge">Upcoming · Limited Seats</span>
-                </div>
-                <div className="card-body">
-                  <div>
-                    <h3 className="card-title">Ujjain &amp; Omkareshwar Yatra</h3>
-                    <p className="card-text">
-                      <strong>Mid / Late December 2026</strong> · Mahakaleshwar &amp; Omkareshwar Jyotirlinga darshan by luxury AC coach.
-                    </p>
+            <div className="polaroid-grid" style={{ marginBottom: 'var(--space-8)' }}>
+              {FEATURED_PACKAGES.map((pkg, idx) => (
+                <article
+                  className="polaroid-card"
+                  key={pkg.title}
+                  data-reveal
+                  style={{ transitionDelay: `${idx * 80}ms` }}
+                >
+                  <span className="polaroid-pin" aria-hidden="true" />
+                  <div className="polaroid-top">
+                    <h3 className="polaroid-title">{pkg.title}</h3>
+                    <span className={`badge ${pkg.badgeClass}`}>Upcoming</span>
                   </div>
-                  <div className="card-actions">
-                    <a
-                      href={`tel:${phonePrimary}`}
-                      className="action-pill action-pill-phone"
-                      aria-label="Call about Ujjain & Omkareshwar Yatra"
-                      title="Call Now"
-                    >
-                      <span className="action-pill-icon"><PhoneIcon size={20} /></span>
-                      <span className="action-pill-label">Phone</span>
-                    </a>
-                    <a
-                      href={SITE_CONFIG.buildWhatsAppUrl('Ujjain & Omkareshwar Yatra (Mid/Late December 2026)')}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="action-pill action-pill-wa"
-                      aria-label="WhatsApp about Ujjain & Omkareshwar Yatra"
-                      title="WhatsApp Enquiry"
-                    >
-                      <span className="action-pill-icon"><WhatsAppIcon size={20} /></span>
-                      <span className="action-pill-label">WhatsApp</span>
-                    </a>
+                  <button
+                    type="button"
+                    className="polaroid-media"
+                    onClick={() => setSelectedTour(pkg)}
+                    aria-label={`View ${pkg.title} details`}
+                  >
+                    <img
+                      src={pkg.image}
+                      alt={pkg.title}
+                      width="800"
+                      height="600"
+                      loading="lazy"
+                    />
+                  </button>
+                  <div className="polaroid-bottom">
+                    <span className="polaroid-sublabel">{pkg.dates}</span>
+                    <div className="card-actions" style={{ marginTop: 0 }}>
+                      <a
+                        href={`tel:${phonePrimary}`}
+                        className="action-pill action-pill-phone"
+                        aria-label={`Call about ${pkg.title}`}
+                        title="Call Now"
+                      >
+                        <span className="action-pill-icon"><PhoneIcon size={18} /></span>
+                        <span className="action-pill-label">Phone</span>
+                      </a>
+                      <a
+                        href={SITE_CONFIG.buildWhatsAppUrl(pkg.waReason)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="action-pill action-pill-wa"
+                        aria-label={`WhatsApp about ${pkg.title}`}
+                        title="WhatsApp Enquiry"
+                      >
+                        <span className="action-pill-icon"><WhatsAppIcon size={18} /></span>
+                        <span className="action-pill-label">WhatsApp</span>
+                      </a>
+                    </div>
                   </div>
-                </div>
-              </article>
-
-              <article className="card card-featured-visual" data-reveal style={{ transitionDelay: '100ms' }}>
-                <div className="card-media">
-                  <img
-                    src="assets/images/hero-nepal.jpg"
-                    alt="Scenic Himalayan peaks and Pokhara lake in Nepal"
-                    width="800"
-                    height="450"
-                    loading="lazy"
-                  />
-                  <span className="badge badge-purple card-media-badge">Upcoming · Limited Seats</span>
-                </div>
-                <div className="card-body">
-                  <div>
-                    <h3 className="card-title">Nepal Yatra Special</h3>
-                    <p className="card-text">
-                      <strong>February 2027</strong> · Pashupatinath, Pokhara &amp; Lumbini spiritual and scenic group tour.
-                    </p>
-                  </div>
-                  <div className="card-actions">
-                    <a
-                      href={`tel:${phonePrimary}`}
-                      className="action-pill action-pill-phone"
-                      aria-label="Call about Nepal Yatra"
-                      title="Call Now"
-                    >
-                      <span className="action-pill-icon"><PhoneIcon size={20} /></span>
-                      <span className="action-pill-label">Phone</span>
-                    </a>
-                    <a
-                      href={SITE_CONFIG.buildWhatsAppUrl('Nepal Trip (February 2027)')}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="action-pill action-pill-wa"
-                      aria-label="WhatsApp about Nepal Yatra"
-                      title="WhatsApp Enquiry"
-                    >
-                      <span className="action-pill-icon"><WhatsAppIcon size={20} /></span>
-                      <span className="action-pill-label">WhatsApp</span>
-                    </a>
-                  </div>
-                </div>
-              </article>
+                </article>
+              ))}
             </div>
 
-            <div className="cards-grid">
+            <div className="polaroid-grid">
               {CORE_PACKAGES.map((pkg, idx) => (
                 <article
-                  className="card card-service"
+                  className="polaroid-card"
                   key={pkg.title}
                   data-reveal
                   style={{ transitionDelay: `${(idx % 4) * 60}ms` }}
                 >
-                  <div>
-                    <span className="pkg-region">{pkg.region}</span>
-                    <h3 className="card-title">{pkg.title}</h3>
-                    <p className="card-text">{pkg.desc}</p>
+                  <span className="polaroid-pin" aria-hidden="true" />
+                  <div className="polaroid-top">
+                    <h3 className="polaroid-title">{pkg.title}</h3>
                   </div>
-                  <div className="card-actions">
-                    <a
-                      href={`tel:${phonePrimary}`}
-                      className="action-pill action-pill-phone"
-                      aria-label={`Call about ${pkg.title}`}
-                      title="Call Us"
-                    >
-                      <span className="action-pill-icon"><PhoneIcon size={20} /></span>
-                      <span className="action-pill-label">Phone</span>
-                    </a>
-                    <a
-                      href={SITE_CONFIG.buildWhatsAppUrl(pkg.waReason)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="action-pill action-pill-wa"
-                      aria-label={`WhatsApp about ${pkg.title}`}
-                      title="WhatsApp Enquiry"
-                    >
-                      <span className="action-pill-icon"><WhatsAppIcon size={20} /></span>
-                      <span className="action-pill-label">WhatsApp</span>
-                    </a>
+                  <button
+                    type="button"
+                    className="polaroid-media"
+                    onClick={() => setSelectedTour(pkg)}
+                    aria-label={`View ${pkg.title} details`}
+                  >
+                    <img
+                      src={pkg.image}
+                      alt={pkg.title}
+                      width="800"
+                      height="600"
+                      loading="lazy"
+                    />
+                  </button>
+                  <div className="polaroid-bottom">
+                    <span className="polaroid-sublabel">{pkg.region}</span>
+                    <div className="card-actions" style={{ marginTop: 0 }}>
+                      <a
+                        href={`tel:${phonePrimary}`}
+                        className="action-pill action-pill-phone"
+                        aria-label={`Call about ${pkg.title}`}
+                        title="Call Us"
+                      >
+                        <span className="action-pill-icon"><PhoneIcon size={18} /></span>
+                        <span className="action-pill-label">Phone</span>
+                      </a>
+                      <a
+                        href={SITE_CONFIG.buildWhatsAppUrl(pkg.waReason)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="action-pill action-pill-wa"
+                        aria-label={`WhatsApp about ${pkg.title}`}
+                        title="WhatsApp Enquiry"
+                      >
+                        <span className="action-pill-icon"><WhatsAppIcon size={18} /></span>
+                        <span className="action-pill-label">WhatsApp</span>
+                      </a>
+                    </div>
                   </div>
                 </article>
               ))}
@@ -512,24 +529,26 @@ export default function App() {
                   Instant phone, email, and WhatsApp support for bookings &amp; custom quotes.
                 </p>
                 <div className="icon-btn-group">
-                  <a href={`tel:${phonePrimary}`} className="icon-glass-btn" aria-label="Call Primary Desk" title="Call Primary Desk">
-                    <PhoneIcon size={22} />
+                  <a href={`tel:${phonePrimary}`} className="contact-icon-plain" aria-label="Call Primary Desk (1)" title="Call Primary Desk (1)">
+                    <PhoneIcon size={28} />
+                    <sub className="phone-sub">1</sub>
                   </a>
-                  <a href={`tel:${phoneSecondary}`} className="icon-glass-btn" aria-label="Call Alternate Desk" title="Call Alternate Desk">
-                    <PhoneIcon size={22} />
+                  <a href={`tel:${phoneSecondary}`} className="contact-icon-plain" aria-label="Call Alternate Desk (2)" title="Call Alternate Desk (2)">
+                    <PhoneIcon size={28} />
+                    <sub className="phone-sub">2</sub>
                   </a>
-                  <a href={`mailto:${email}`} className="icon-glass-btn" aria-label="Email Travel Desk" title="Send Email">
-                    <MailIcon size={22} />
+                  <a href={`mailto:${email}`} className="contact-icon-plain" aria-label="Email Travel Desk" title="Send Email">
+                    <MailIcon size={28} />
                   </a>
                   <a
                     href={SITE_CONFIG.buildWhatsAppUrl('bus rental and tour packages')}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="icon-glass-btn"
+                    className="contact-icon-plain"
                     aria-label="Chat on WhatsApp"
                     title="Chat on WhatsApp"
                   >
-                    <WhatsAppIcon size={22} />
+                    <WhatsAppIcon size={28} />
                   </a>
                 </div>
               </div>
@@ -625,6 +644,7 @@ export default function App() {
         <WhatsAppIcon size={26} />
       </a>
 
+      <PolaroidSpotlightModal tour={selectedTour} onClose={() => setSelectedTour(null)} />
       <ScrollWorldModal isOpen={busModalOpen} onClose={() => setBusModalOpen(false)} />
       <PromoModal />
     </>

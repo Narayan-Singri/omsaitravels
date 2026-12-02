@@ -1,13 +1,15 @@
 # context.md — Shree Om Sai Tours & Travels Website
 
-Last updated: 2026-12-02 by Manager Node (Subtle India & World Travel Doodle Background)
+Last updated: 2026-12-02 by Manager Node (Pinned Polaroid Gallery, Spotlight Modal & Subscript Contact Icons)
 
 ## Project Summary
-Marketing and enquiry website for **Shree Om Sai Tours & Travels** (25+ years in business, 1,000,000+ happy customers, Maharashtra-based bus-rental, ticketing, and tour-packages operator). Built with **React + Vite + `react-icons`** (no backend/checkout — all booking CTAs resolve to Call or WhatsApp). Current status: **DONE — Subtle India + World travel doodle textured background applied site-wide.**
+Marketing and enquiry website for **Shree Om Sai Tours & Travels** (25+ years in business, 1,000,000+ happy customers, Maharashtra-based bus-rental, ticketing, and tour-packages operator). Built with **React + Vite + `react-icons`** (no backend/checkout — all booking CTAs resolve to Call or WhatsApp). Current status: **DONE — Pinned Polaroid tour cards with real destination photography, click-to-enlarge split Spotlight modal, and borderless/shadowless subscript contact icons.**
 
 ## Current State
-- Created `public/assets/images/travel-doodle.svg` (seamless 560×560 vector tile with Taj Mahal, Qutub Minar, India Gate, Gateway of India, Temple Shikhar, Eiffel Tower, Colosseum, Pyramids, Statue of Liberty, Luxury Bus, Tum-Tum Auto Rickshaw, Car, Hotel, Airplane, Mountains, Palm Beach, Suitcase, Compass, Camera) in subtle off-white/warm-grey line art (`#9E998E` at 26% opacity on `#F4F3EF`).
-- Applied tiled background to `body` and translucent section surfaces (`.trust-strip`, `.amenities-band`, `.section-alt`) so the texture flows across the entire page without straining the eyes or overpowering cards.
+- Added 8 destination photos (`public/assets/images/pkg-*.jpg`) for Ashtavinayak, Kashmir, Rameshwaram, Tirupati, Kamakhya Temple, Odisha, Gujarat (Somnath & Dwarka), and Varanasi.
+- Styled all 10 tour cards (2 Upcoming + 8 Core Yatras) as pinned Polaroid photos with push-pins, thick white top/bottom borders, title on top, and Call/WhatsApp hover-expand pills on bottom.
+- Added `src/components/PolaroidSpotlightModal.jsx`: clicking any Polaroid photo smoothly animates the enlarged title, description, and Call/WhatsApp buttons onto the left (~42%) and the enlarged pinned Polaroid onto the right (~58%).
+- Updated `#contact` Direct Contact Channels icons to have zero border/drop-shadow and added subscripts `1` and `2` (`.phone-sub`) beside the two Phone icons.
 - `npm run build` succeeds cleanly; Vite dev server running at `http://localhost:5173/`.
 
 ## Design Guidelines
@@ -37,4 +39,5 @@ Marketing and enquiry website for **Shree Om Sai Tours & Travels** (25+ years in
 - 2026-12-02 — Frontend Coder Node — Single liquid-glass header and custom WhatsApp/Mail/Phone icons — commit 9badb77.
 - 2026-12-02 — Frontend Coder Node — Translucent glass icon-only CTAs, CountUp stats, scroll-reveal animations, and message-bubble bus icon — commit 233282e.
 - 2026-12-02 — Frontend Coder Node — Transparent header icons, flat cards, and left-to-right hover label reveal on Phone/WhatsApp pills — commit 108c9d5.
-- 2026-12-02 — Frontend Designer & Coder Node — Added subtle seamless India & World travel doodle background (`public/assets/images/travel-doodle.svg`).
+- 2026-12-02 — Frontend Designer & Coder Node — Added subtle seamless India & World travel doodle background — commit 0ef5a69.
+- 2026-12-02 — Frontend Designer & Coder Node — Pinned Polaroid tour cards with 8 destination photos, click-to-enlarge split Spotlight modal, and borderless subscript contact icons.
