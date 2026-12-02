@@ -1,14 +1,13 @@
 # context.md — Shree Om Sai Tours & Travels Website
 
-Last updated: 2026-12-02 by Manager Node (Translucent Header Icons, Flat Cards & Hover Expand Pills)
+Last updated: 2026-12-02 by Manager Node (Subtle India & World Travel Doodle Background)
 
 ## Project Summary
-Marketing and enquiry website for **Shree Om Sai Tours & Travels** (25+ years in business, 1,000,000+ happy customers, Maharashtra-based bus-rental, ticketing, and tour-packages operator). Built with **React + Vite + `react-icons`** (no backend/checkout — all booking CTAs resolve to Call or WhatsApp). Current status: **DONE — Translucent header icons, flat travel cards, and smooth left-to-right hover label reveal on Phone/WhatsApp buttons.**
+Marketing and enquiry website for **Shree Om Sai Tours & Travels** (25+ years in business, 1,000,000+ happy customers, Maharashtra-based bus-rental, ticketing, and tour-packages operator). Built with **React + Vite + `react-icons`** (no backend/checkout — all booking CTAs resolve to Call or WhatsApp). Current status: **DONE — Subtle India + World travel doodle textured background applied site-wide.**
 
 ## Current State
-- Header icons (`.icon-btn`) and header bus button (`.header-bus-btn`) are transparent/translucent to match the liquid-glass header bar, with the message-bubble shape removed from the header bus icon (floating bottom-left `.bus-tour-fab` keeps its message-bubble shape).
-- Removed drop shadows from travel/service/package cards (`.card`).
-- Added `.action-pill` (`action-pill-phone` in `#00AEEF` blue, `action-pill-wa` in `#22C55E` green, `action-pill-mail` in `#EF2B00` red) so hovering smoothly fades in `Phone` / `WhatsApp` from left to right beside the icon and smoothly repositions adjacent icons.
+- Created `public/assets/images/travel-doodle.svg` (seamless 560×560 vector tile with Taj Mahal, Qutub Minar, India Gate, Gateway of India, Temple Shikhar, Eiffel Tower, Colosseum, Pyramids, Statue of Liberty, Luxury Bus, Tum-Tum Auto Rickshaw, Car, Hotel, Airplane, Mountains, Palm Beach, Suitcase, Compass, Camera) in subtle off-white/warm-grey line art (`#9E998E` at 26% opacity on `#F4F3EF`).
+- Applied tiled background to `body` and translucent section surfaces (`.trust-strip`, `.amenities-band`, `.section-alt`) so the texture flows across the entire page without straining the eyes or overpowering cards.
 - `npm run build` succeeds cleanly; Vite dev server running at `http://localhost:5173/`.
 
 ## Design Guidelines
@@ -37,4 +36,5 @@ Marketing and enquiry website for **Shree Om Sai Tours & Travels** (25+ years in
 - 2026-12-02 — Frontend Designer & Coder Node — Redesigned with 3-slide rotating Hero Carousel (India motto abstract, Nepal Trip, Ujjain Trip) — commit 8f03ac2.
 - 2026-12-02 — Frontend Coder Node — Single liquid-glass header and custom WhatsApp/Mail/Phone icons — commit 9badb77.
 - 2026-12-02 — Frontend Coder Node — Translucent glass icon-only CTAs, CountUp stats, scroll-reveal animations, and message-bubble bus icon — commit 233282e.
-- 2026-12-02 — Frontend Coder Node — Transparent header icons, flat cards, and left-to-right hover label reveal on Phone/WhatsApp pills.
+- 2026-12-02 — Frontend Coder Node — Transparent header icons, flat cards, and left-to-right hover label reveal on Phone/WhatsApp pills — commit 108c9d5.
+- 2026-12-02 — Frontend Designer & Coder Node — Added subtle seamless India & World travel doodle background (`public/assets/images/travel-doodle.svg`).

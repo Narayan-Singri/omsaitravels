@@ -19,7 +19,11 @@ body {
   font-size: var(--text-base);
   line-height: 1.6;
   color: var(--color-ink);
-  background-color: var(--color-bg);
+  background-color: #F4F3EF;
+  background-image: url('/assets/images/travel-doodle.svg');
+  background-repeat: repeat;
+  background-size: 520px 520px;
+  background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
@@ -654,7 +658,7 @@ p {
 /* Amenities Band */
 .amenities-band {
   padding-block: var(--space-6);
-  background-color: var(--color-bg);
+  background-color: rgba(244, 243, 239, 0.55);
 }
 
 .amenities-inner {
@@ -764,7 +768,8 @@ p {
 
 /* Trust Strip */
 .trust-strip {
-  background-color: var(--color-surface);
+  background-color: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(6px);
   border-top: 1px solid var(--color-border);
   border-bottom: 1px solid var(--color-border);
   padding-block: var(--space-6);
@@ -801,7 +806,7 @@ p {
 }
 
 .section-alt {
-  background-color: var(--color-surface);
+  background-color: rgba(255, 255, 255, 0.72);
   border-top: 1px solid var(--color-border);
   border-bottom: 1px solid var(--color-border);
 }
@@ -829,7 +834,7 @@ p {
 }
 
 .card {
-  background-color: var(--color-surface);
+  background-color: rgba(255, 255, 255, 0.94);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: var(--space-5);

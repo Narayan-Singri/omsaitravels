@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="560" viewBox="0 0 560 560" fill="none">
+  <g stroke="#9E998E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.26">
+    <!-- Taj Mahal (Top-Left) -->
+    <path d="M40 92h80M46 92V68m68 24V68M58 92V62h44v30M72 62c0-14 16-14 16 0M80 48v-6M64 62v-8m32 8v-8M74 92V76a6 6 0 0 1 12 0v16M43 68l3-8 3 8m62 0 3-8 3 8"/>
+
+    <!-- Tum-Tum Auto Rickshaw (Top-Center-Left) -->
+    <path d="M162 72h26l8 12v10h-38V80l4-8Zm6 0v22m14-22v12h12"/>
+    <circle cx="166" cy="96" r="5"/>
+    <circle cx="190" cy="96" r="5"/>
+    <path d="M158 84h8"/>
+
+    <!-- Eiffel Tower (Top-Center) -->
+    <path d="M250 102l14-66 14 66m-24-22h20m-16-20h12m-8 42a8 8 0 0 1 12 0"/>
+
+    <!-- Luxury Tour Bus (Top-Right-Center) -->
+    <rect x="315" y="48" width="84" height="36" rx="6"/>
+    <path d="M315 68h84M330 48v20m16-20v20m16-20v20m16-20v20"/>
+    <circle cx="334" cy="86" r="6"/>
+    <circle cx="380" cy="86" r="6"/>
+
+    <!-- Qutub Minar (Top-Right) -->
+    <path d="M454 102l6-70h14l6 70m-24-18h20m-18-18h16m-14-18h12m-8-16v-6"/>
+
+    <!-- India Gate (Row 2 Left) -->
+    <path d="M36 212h64M44 212v-54h48v54M58 212v-28a10 10 0 0 1 20 0v28M40 158h56m-50-8h44"/>
+
+    <!-- Hotel Building (Row 2 Center-Left) -->
+    <rect x="148" y="142" width="54" height="68" rx="3"/>
+    <path d="M164 210v-18h22v18M158 154h8m12 0h8m12 0h8M158 168h8m12 0h8m12 0h8M158 182h8m12 0h8m12 0h8"/>
+    <path d="M166 142v-8h18v8"/>
+
+    <!-- Compass (Row 2 Center) -->
+    <circle cx="268" cy="176" r="24"/>
+    <path d="M268 156l6 20-6 20-6-20 6-20Zm-20 20h40"/>
+
+    <!-- Pyramids & Palm (Row 2 Right-Center) -->
+    <path d="M326 208l28-46 28 46H326Zm44 0l18-30 18 30h-36"/>
+    <path d="M318 208c2-12 2-20 0-28m0 0c-8-4-14 0-16 4m16-4c8-4 14 0 16 4"/>
+
+    <!-- Car / SUV (Row 2 Right) -->
+    <path d="M442 192h64l-8-18h-44l-12 18Zm0 0v12h64v-12"/>
+    <circle cx="456" cy="206" r="6"/>
+    <circle cx="492" cy="206" r="6"/>
+
+    <!-- Mountains & Sun (Row 3 Left) -->
+    <path d="M28 320l26-42 20 30 16-22 24 34H28Z"/>
+    <circle cx="88" cy="268" r="9"/>
+
+    <!-- Temple Shikhar (Row 3 Center-Left) -->
+    <path d="M150 324h56M158 324v-24h40v24M164 300l14-44 14 44m-14-44v-8m-10 24h20m-24 14h28"/>
+
+    <!-- Airplane (Row 3 Center) -->
+    <path d="M242 288l56-16-20 20 12 24-12 4-16-20-16 6-4-10 12-6-12-2Z"/>
+
+    <!-- Colosseum (Row 3 Right-Center) -->
+    <path d="M332 322h76M336 322v-36h68v36M348 322v-14a4 4 0 0 1 8 0v14m12 0v-14a4 4 0 0 1 8 0v14m12 0v-14a4 4 0 0 1 8 0v14M336 300h68"/>
+
+    <!-- Suitcase (Row 3 Right) -->
+    <rect x="454" y="274" width="44" height="36" rx="5"/>
+    <path d="M468 274v-8h16v8M466 274v36m20-36v36"/>
+
+    <!-- Statue of Liberty (Row 4 Left) -->
+    <path d="M52 442h32M58 442l4-46h12l4 46M62 396l-8-18m22 18l8-28m-16 14l4-10"/>
+    <circle cx="68" cy="378" r="6"/>
+
+    <!-- Tum-Tum Auto Rickshaw 2 (Row 4 Center-Left) -->
+    <path d="M138 412h28l8 12v10h-40v-14l4-8Zm6 0v22m14-22v12h14"/>
+    <circle cx="144" cy="436" r="5"/>
+    <circle cx="168" cy="436" r="5"/>
+
+    <!-- Palm Beach & Waves (Row 4 Center) -->
+    <path d="M230 436c10-4 18 4 28 0s18 4 28 0M254 432c4-18 8-32 6-46m0 0c-12-4-20 2-24 8m24-8c12-4 20 2 24 8m-24-8c-4-10 4-14 10-12"/>
+
+    <!-- Gateway of India (Row 4 Right-Center) -->
+    <path d="M326 442h78M334 442v-48h62v48M354 442v-24a11 11 0 0 1 22 0v24M334 394l8-10h46l8 10"/>
+
+    <!-- Camera (Row 4 Right) -->
+    <rect x="448" y="396" width="48" height="34" rx="5"/>
+    <path d="M462 396l4-8h12l4 8"/>
+    <circle cx="472" cy="413" r="9"/>
+
+    <!-- Bottom Row: Bus 2, Globe, Hotel 2, Stars/Dots -->
+    <rect x="38" y="486" width="76" height="32" rx="6"/>
+    <path d="M38 504h76M54 486v18m18-18v18m18-18v18"/>
+    <circle cx="54" cy="520" r="5"/>
+    <circle cx="96" cy="520" r="5"/>
+
+    <circle cx="182" cy="502" r="22"/>
+    <ellipse cx="182" cy="502" rx="10" ry="22"/>
+    <path d="M160 502h44M164 490h36m-36 24h36"/>
+
+    <path d="M254 522l22-34 22 34h-44Z"/>
+    <path d="M350 520h62l-8-16h-42l-12 16Zm0 0v10h62v-10"/>
+    <circle cx="364" cy="532" r="5"/>
+    <circle cx="398" cy="532" r="5"/>
+
+    <path d="M466 490l14-24 14 24m-24-8h20m-14 8v26"/>
+    <!-- Subtle scattered travel sparkles -->
+    <circle cx="132" cy="118" r="2"/>
+    <circle cx="296" cy="122" r="2"/>
+    <circle cx="426" cy="124" r="2"/>
+    <circle cx="220" cy="240" r="2"/>
+    <circle cx="422" cy="244" r="2"/>
+    <circle cx="116" cy="364" r="2"/>
+    <circle cx="308" cy="366" r="2"/>
+    <circle cx="520" cy="328" r="2"/>
+  </g>
+</svg>
