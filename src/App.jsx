@@ -294,7 +294,7 @@ export default function App() {
           <div className="container trust-grid">
             <div className="trust-item" data-reveal>
               <div className="trust-value">
-                <CountUp end={25} suffix="+ Years" />
+                <CountUp end={30} suffix="+ Years" />
               </div>
               <div className="trust-label">Trusted Maharashtra &amp; Pan-India operator</div>
             </div>
@@ -575,7 +575,7 @@ export default function App() {
                 Shree Om Sai Tours &amp; Travels
               </h3>
               <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: 'var(--text-sm)' }}>
-                25+ years of trusted bus rentals, ticketing, and Pan-India tour packages. 1,000,000+ happy customers.
+                30+ years of trusted bus rentals, ticketing, and Pan-India tour packages. 1,000,000+ happy customers.
               </p>
             </div>
             <div>

@@ -9,7 +9,7 @@ const SLIDES = [
     type: 'image',
     image: 'assets/images/hero-india-abstract.jpg',
     alt: 'Abstract Indian travel landmarks featuring Taj Mahal, Qutub Minar, beaches, mountains, luxury bus and car',
-    badge: '25+ Years in Business · 1,000,000+ Happy Customers',
+    badge: '30+ Years in Business · 1,000,000+ Happy Customers',
     badgeClass: 'badge-yellow',
     title: 'Your Trusted Travel Partner Across India',
     subtitle:
