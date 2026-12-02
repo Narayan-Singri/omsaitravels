@@ -491,12 +491,17 @@ p {
   justify-content: center;
   width: 44px;
   height: 44px;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  background: transparent;
+  border: 1px solid transparent;
   border-radius: var(--radius-md);
   color: var(--color-ink);
   font-size: 1.25rem;
   cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.nav-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.28);
 }
 
 @media (min-width: 960px) {
@@ -674,7 +679,7 @@ p {
   transform: scale(1.18) !important;
 }
 
-/* School Picnic Banner with 3 CSS Polaroids */
+/* School Picnic Banner with Interactive 3-Card Polaroid Deck */
 .hero-slide-picnic {
   background: linear-gradient(135deg, #0E5A63 0%, #147A85 45%, #5B2D91 100%);
 }
@@ -682,85 +687,89 @@ p {
 .hero-picnic-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--space-6);
+  gap: var(--space-4);
   align-items: center;
 }
 
 @media (min-width: 900px) {
   .hero-picnic-grid {
-    grid-template-columns: 0.88fr 1.12fr;
+    grid-template-columns: 0.92fr 1.08fr;
   }
 }
 
 .hero-picnic-collage {
   position: relative;
+  width: 100%;
+  height: 250px;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  width: 100%;
-  margin-top: var(--space-2);
 }
 
-.hero-picnic-polaroid {
-  position: relative;
-  width: clamp(92px, 27vw, 130px);
-  background: #FFFFFF;
-  padding: 6px 6px 8px;
-  border-radius: 3px;
-  box-shadow: 0 12px 24px rgba(11, 14, 17, 0.4);
-  flex-shrink: 0;
-}
-
-.hero-picnic-polaroid-1 {
-  transform: rotate(-6deg);
-  z-index: 1;
-}
-
-.hero-picnic-polaroid-2 {
-  transform: translateY(-6px) rotate(2deg);
-  z-index: 3;
-}
-
-.hero-picnic-polaroid-3 {
-  transform: rotate(6deg);
-  z-index: 2;
+@media (max-width: 899px) {
+  .hero-slide-picnic .hero-slide-content {
+    position: relative;
+  }
+  .hero-slide-picnic .hero-slide-box {
+    position: relative;
+    z-index: 4;
+    pointer-events: none;
+  }
+  .hero-slide-picnic .hero-actions {
+    pointer-events: auto;
+  }
+  .hero-picnic-collage {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    z-index: 1;
+    opacity: 0.42;
+    pointer-events: auto;
+  }
 }
 
 @media (min-width: 900px) {
   .hero-picnic-collage {
-    height: 440px;
-    margin-top: 0;
+    height: 420px;
   }
+}
 
-  .hero-picnic-polaroid {
-    position: absolute;
-    width: clamp(210px, 19vw, 255px);
-    padding: 14px 14px 16px;
-    box-shadow: 0 20px 40px rgba(11, 14, 17, 0.45);
-  }
+.hero-picnic-polaroid {
+  position: absolute;
+  width: clamp(165px, 44vw, 245px);
+  background: #FFFFFF;
+  padding: 12px 12px 14px;
+  border-radius: 3px;
+  border: 0;
+  box-shadow: 0 18px 36px rgba(11, 14, 17, 0.45);
+  cursor: pointer;
+  transition: transform 460ms cubic-bezier(0.22, 1.2, 0.36, 1),
+              z-index 0ms,
+              opacity 300ms ease,
+              box-shadow 300ms ease;
+}
 
-  .hero-picnic-polaroid-1 {
-    left: 0;
-    top: 48px;
-    transform: rotate(-7deg);
-  }
+.hero-picnic-polaroid.is-front {
+  z-index: 3;
+  transform: translate(0, 0) rotate(1.5deg) scale(1.04);
+  box-shadow: 0 24px 48px rgba(11, 14, 17, 0.55);
+}
 
-  .hero-picnic-polaroid-2 {
-    left: 50%;
-    top: 76px;
-    transform: translateX(-50%) rotate(2deg);
-  }
+.hero-picnic-polaroid.is-back-left {
+  z-index: 1;
+  transform: translate(-36%, 14px) rotate(-10deg) scale(0.9);
+  opacity: 0.92;
+}
 
-  .hero-picnic-polaroid-3 {
-    right: 0;
-    top: 32px;
-    transform: rotate(7deg);
-  }
+.hero-picnic-polaroid.is-back-right {
+  z-index: 2;
+  transform: translate(36%, 10px) rotate(10deg) scale(0.92);
+  opacity: 0.95;
 }
 
 .hero-picnic-polaroid img {
   width: 100%;
+  height: auto;
   aspect-ratio: 1 / 1;
   object-fit: cover;
   border-radius: 2px;
@@ -769,21 +778,13 @@ p {
 
 .hero-picnic-polaroid span:not(.polaroid-pin) {
   display: block;
-  margin-top: 6px;
+  margin-top: 10px;
   margin-bottom: 2px;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 0.65rem;
+  font-size: 0.8rem;
   color: var(--color-ink);
   text-align: center;
-}
-
-@media (min-width: 900px) {
-  .hero-picnic-polaroid span:not(.polaroid-pin) {
-    margin-top: 12px;
-    margin-bottom: 4px;
-    font-size: 0.85rem;
-  }
 }
 
 .btn-light-outline {

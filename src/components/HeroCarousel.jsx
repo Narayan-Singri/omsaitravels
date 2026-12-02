@@ -79,6 +79,7 @@ const SLIDES = [
 export default function HeroCarousel({ onOpenBusTour }) {
   const [index, setIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [picnicFront, setPicnicFront] = useState(1);
 
   const reduceMotion =
     typeof window !== 'undefined' &&
@@ -185,14 +186,26 @@ export default function HeroCarousel({ onOpenBusTour }) {
                 </div>
 
                 {slide.type === 'picnic-polaroids' && (
-                  <div className="hero-picnic-collage" aria-hidden="true">
-                    {slide.polaroids.map((p, idx) => (
-                      <div className={`hero-picnic-polaroid hero-picnic-polaroid-${idx + 1}`} key={p.src}>
-                        <span className="polaroid-pin" />
-                        <img src={p.src} alt={p.alt} width="400" height="300" />
-                        <span>{p.label}</span>
-                      </div>
-                    ))}
+                  <div className="hero-picnic-collage" aria-label="School picnic Polaroid deck">
+                    {slide.polaroids.map((p, idx) => {
+                      const pos = (idx - picnicFront + 3) % 3;
+                      const posClass =
+                        pos === 0 ? 'is-front' : pos === 1 ? 'is-back-right' : 'is-back-left';
+                      return (
+                        <button
+                          type="button"
+                          key={p.src}
+                          className={`hero-picnic-polaroid ${posClass}`}
+                          onClick={() => setPicnicFront(idx)}
+                          aria-label={`Bring ${p.label} photo to front`}
+                          tabIndex={active ? 0 : -1}
+                        >
+                          <span className="polaroid-pin" aria-hidden="true" />
+                          <img src={p.src} alt={p.alt} />
+                          <span>{p.label}</span>
+                        </button>
+                      );
+                    })}
                   </div>
                 )}
               </div>
