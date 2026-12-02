@@ -16,6 +16,7 @@ import {
 } from 'react-icons/fa';
 import { SITE_CONFIG } from './config';
 import EnquiryForm from './components/EnquiryForm';
+import HeroCarousel from './components/HeroCarousel';
 import PromoModal from './components/PromoModal';
 import ScrollWorldModal from './components/ScrollWorldModal';
 
@@ -81,41 +82,49 @@ const SERVICES = [
 const CORE_PACKAGES = [
   {
     title: 'Ashtavinayak Yatra',
+    region: 'Maharashtra',
     desc: 'Complete 8-Ganpati pilgrimage across Maharashtra with comfortable AC coach travel.',
     waReason: 'Ashtavinayak Yatra'
   },
   {
     title: 'Kashmir',
+    region: 'North India',
     desc: 'Srinagar, Gulmarg, Pahalgam & Sonamarg curated family and group itineraries.',
     waReason: 'Kashmir Tour Package'
   },
   {
     title: 'Rameshwaram',
+    region: 'South India',
     desc: 'Sacred South India temple circuit with Ramanathaswamy Temple darshan.',
     waReason: 'Rameshwaram Tour Package'
   },
   {
     title: 'Tirupati',
+    region: 'Andhra Pradesh',
     desc: 'Tirumala Balaji darshan packages with coordinated travel and stay.',
     waReason: 'Tirupati Tour Package'
   },
   {
     title: 'Kamakhya Temple (Assam)',
+    region: 'Northeast India',
     desc: 'Guwahati & Northeast spiritual tour with experienced tour assistance.',
     waReason: 'Kamakhya Temple (Assam) Tour Package'
   },
   {
     title: 'Odisha',
+    region: 'East India',
     desc: 'Jagannath Puri, Konark Sun Temple & Bhubaneswar heritage circuit.',
     waReason: 'Odisha Tour Package'
   },
   {
     title: 'Gujarat — Somnath & Dwarka',
+    region: 'West India',
     desc: 'Dwarkadhish, Somnath Jyotirlinga, and Saurashtra coastal pilgrimage.',
     waReason: 'Gujarat Somnath & Dwarka Tour Package'
   },
   {
     title: 'Varanasi',
+    region: 'Uttar Pradesh',
     desc: 'Kashi Vishwanath, Ganga Aarti, and Prayagraj / Ayodhya spiritual circuit.',
     waReason: 'Varanasi Tour Package'
   }
@@ -243,53 +252,8 @@ export default function App() {
       </header>
 
       <main id="top">
-        {/* Hero Section */}
-        <section className="hero">
-          <div className="container hero-grid">
-            <div>
-              <span className="badge badge-yellow">25+ Years in Business · 1,000,000+ Happy Customers</span>
-              <h1 className="hero-title">Modern Luxury Bus Fleet for Every Journey Across India</h1>
-              <p className="hero-subtitle">
-                From grand weddings and school/college picnics to Pan-India pilgrimage &amp; leisure tours — travel in comfort with our signature push-back captain-seat coaches.
-              </p>
-              <div className="hero-actions">
-                <a href={`tel:${phonePrimary}`} className="btn btn-yellow">
-                  <FaPhoneAlt aria-hidden="true" />
-                  <span>Call Now</span>
-                </a>
-                <a
-                  href={SITE_CONFIG.buildWhatsAppUrl('bus rental and tour packages')}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-primary"
-                >
-                  <FaWhatsapp aria-hidden="true" />
-                  <span>WhatsApp Enquiry</span>
-                </a>
-                <a href={`mailto:${email}`} className="btn btn-outline">
-                  <FaEnvelope aria-hidden="true" />
-                  <span>Email Desk</span>
-                </a>
-              </div>
-            </div>
-
-            <div className="hero-highlights">
-              <span className="eyebrow" style={{ marginBottom: 0 }}>Our Luxury Coach Amenities</span>
-              <h2 className="hero-highlights-title">Built for Long-Distance Comfort &amp; Safety</h2>
-              <ul className="hero-feature-list">
-                {AMENITIES.map((item) => (
-                  <li key={item}>
-                    <FaCheck aria-hidden="true" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-              <p style={{ fontSize: 'var(--text-sm)', color: 'var(--color-ink-muted)', marginBottom: 0 }}>
-                Tap <strong>View Travel Partner / Bus</strong> at the bottom-left anytime for an interactive full-screen bus tour.
-              </p>
-            </div>
-          </div>
-        </section>
+        {/* Rotating Hero Banner Carousel */}
+        <HeroCarousel />
 
         {/* Trust / Stats Strip */}
         <section className="trust-strip" aria-label="Company Highlights">
@@ -313,6 +277,24 @@ export default function App() {
           </div>
         </section>
 
+        {/* Luxury Coach Amenities Strip */}
+        <section className="amenities-band" aria-label="Luxury Coach Features">
+          <div className="container amenities-inner">
+            <div>
+              <span className="eyebrow" style={{ marginBottom: '0.25rem' }}>Signature Fleet Comfort</span>
+              <h2 className="amenities-heading">Built for Long-Distance Comfort &amp; Safety</h2>
+            </div>
+            <ul className="hero-feature-list">
+              {AMENITIES.map((item) => (
+                <li key={item}>
+                  <FaCheck aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
         {/* Services Section */}
         <section id="services" className="section section-alt">
           <div className="container">
@@ -328,7 +310,7 @@ export default function App() {
               {SERVICES.map((svc) => {
                 const Icon = svc.icon;
                 return (
-                  <article className="card" key={svc.title}>
+                  <article className="card card-service" key={svc.title}>
                     <div>
                       <div className="card-icon" aria-hidden="true">
                         <Icon />
@@ -369,58 +351,76 @@ export default function App() {
               </p>
             </div>
 
-            <div className="cards-grid" style={{ marginBottom: 'var(--space-6)' }}>
-              <article className="card card-featured">
-                <div>
-                  <span className="badge badge-red" style={{ marginBottom: 'var(--space-2)' }}>
-                    Upcoming · Limited Seats
-                  </span>
-                  <h3 className="card-title">Ujjain &amp; Omkareshwar Yatra</h3>
-                  <p className="card-text">
-                    <strong>Mid / Late December 2026</strong> · Mahakaleshwar &amp; Omkareshwar Jyotirlinga darshan by luxury AC coach.
-                  </p>
+            <div className="featured-tours-grid">
+              <article className="card card-featured-visual">
+                <div className="card-media">
+                  <img
+                    src="assets/images/hero-ujjain.jpg"
+                    alt="Ujjain and Omkareshwar riverfront temples at twilight"
+                    width="800"
+                    height="450"
+                    loading="lazy"
+                  />
+                  <span className="badge badge-red card-media-badge">Upcoming · Limited Seats</span>
                 </div>
-                <div className="card-actions">
-                  <a href={`tel:${phonePrimary}`} className="btn btn-yellow btn-sm">
-                    <FaPhoneAlt aria-hidden="true" />
-                    <span>Call Now</span>
-                  </a>
-                  <a
-                    href={SITE_CONFIG.buildWhatsAppUrl('Ujjain & Omkareshwar Yatra (Mid/Late December 2026)')}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-primary btn-sm"
-                  >
-                    <FaWhatsapp aria-hidden="true" />
-                    <span>WhatsApp</span>
-                  </a>
+                <div className="card-body">
+                  <div>
+                    <h3 className="card-title">Ujjain &amp; Omkareshwar Yatra</h3>
+                    <p className="card-text">
+                      <strong>Mid / Late December 2026</strong> · Mahakaleshwar &amp; Omkareshwar Jyotirlinga darshan by luxury AC coach.
+                    </p>
+                  </div>
+                  <div className="card-actions">
+                    <a href={`tel:${phonePrimary}`} className="btn btn-yellow btn-sm">
+                      <FaPhoneAlt aria-hidden="true" />
+                      <span>Call Now</span>
+                    </a>
+                    <a
+                      href={SITE_CONFIG.buildWhatsAppUrl('Ujjain & Omkareshwar Yatra (Mid/Late December 2026)')}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-primary btn-sm"
+                    >
+                      <FaWhatsapp aria-hidden="true" />
+                      <span>WhatsApp</span>
+                    </a>
+                  </div>
                 </div>
               </article>
 
-              <article className="card card-featured">
-                <div>
-                  <span className="badge badge-purple" style={{ marginBottom: 'var(--space-2)' }}>
-                    Upcoming · Limited Seats
-                  </span>
-                  <h3 className="card-title">Nepal Yatra Special</h3>
-                  <p className="card-text">
-                    <strong>February 2027</strong> · Pashupatinath, Pokhara &amp; Lumbini spiritual and scenic group tour.
-                  </p>
+              <article className="card card-featured-visual">
+                <div className="card-media">
+                  <img
+                    src="assets/images/hero-nepal.jpg"
+                    alt="Scenic Himalayan peaks and Pokhara lake in Nepal"
+                    width="800"
+                    height="450"
+                    loading="lazy"
+                  />
+                  <span className="badge badge-purple card-media-badge">Upcoming · Limited Seats</span>
                 </div>
-                <div className="card-actions">
-                  <a href={`tel:${phonePrimary}`} className="btn btn-yellow btn-sm">
-                    <FaPhoneAlt aria-hidden="true" />
-                    <span>Call Now</span>
-                  </a>
-                  <a
-                    href={SITE_CONFIG.buildWhatsAppUrl('Nepal Trip (February 2027)')}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-primary btn-sm"
-                  >
-                    <FaWhatsapp aria-hidden="true" />
-                    <span>WhatsApp</span>
-                  </a>
+                <div className="card-body">
+                  <div>
+                    <h3 className="card-title">Nepal Yatra Special</h3>
+                    <p className="card-text">
+                      <strong>February 2027</strong> · Pashupatinath, Pokhara &amp; Lumbini spiritual and scenic group tour.
+                    </p>
+                  </div>
+                  <div className="card-actions">
+                    <a href={`tel:${phonePrimary}`} className="btn btn-yellow btn-sm">
+                      <FaPhoneAlt aria-hidden="true" />
+                      <span>Call Now</span>
+                    </a>
+                    <a
+                      href={SITE_CONFIG.buildWhatsAppUrl('Nepal Trip (February 2027)')}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-primary btn-sm"
+                    >
+                      <FaWhatsapp aria-hidden="true" />
+                      <span>WhatsApp</span>
+                    </a>
+                  </div>
                 </div>
               </article>
             </div>
@@ -429,6 +429,7 @@ export default function App() {
               {CORE_PACKAGES.map((pkg) => (
                 <article className="card" key={pkg.title}>
                   <div>
+                    <span className="pkg-region">{pkg.region}</span>
                     <h3 className="card-title">{pkg.title}</h3>
                     <p className="card-text">{pkg.desc}</p>
                   </div>

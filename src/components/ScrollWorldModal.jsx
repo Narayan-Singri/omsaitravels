@@ -232,3 +232,4 @@ export default function ScrollWorldModal({ isOpen, onClose }) {
     </div>
   );
 }
+
