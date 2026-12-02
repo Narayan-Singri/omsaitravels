@@ -1,19 +1,13 @@
 # context.md — Shree Om Sai Tours & Travels Website
 
-Last updated: 2026-12-02 by Manager Node (Translucent Hero Buttons, Border-Only Footer Icons, School Picnic & Luxury Bus Banners)
+Last updated: 2026-12-02 by Manager Node (Polaroid Ratio & Hover Glitch Fix)
 
 ## Project Summary
-Marketing and enquiry website for **Shree Om Sai Tours & Travels** (25+ years in business, 1,000,000+ happy customers, Maharashtra-based bus-rental, ticketing, and tour-packages operator). Built with **React + Vite + `react-icons`** (no backend/checkout — all booking CTAs resolve to Call or WhatsApp). Current status: **DONE — 5-slide Hero Carousel (including School Picnics Polaroid collage & cropped Luxury Bus Collage), completely translucent hero buttons, and transparent border-only footer icons.**
+Marketing and enquiry website for **Shree Om Sai Tours & Travels** (25+ years in business, 1,000,000+ happy customers, Maharashtra-based bus-rental, ticketing, and tour-packages operator). Built with **React + Vite + `react-icons`** (no backend/checkout — all booking CTAs resolve to Call or WhatsApp). Current status: **DONE — Fixed WhatsApp pill hover-flicker on Polaroid cards and resized School Picnic banner Polaroids to exact square-photo Polaroid ratio.**
 
 ## Current State
-- `src/components/HeroCarousel.jsx` now has 5 slides:
-  1. Travel & Our Motto (`hero-india-abstract.jpg`)
-  2. Nepal Yatra Special (`hero-nepal.jpg`)
-  3. Ujjain & Omkareshwar Yatra (`hero-ujjain.jpg`)
-  4. Enjoyable School Picnics & Tours (CSS 3-photo Polaroid collage using `picnic-1.jpg`, `picnic-2.jpg`, `picnic-3.jpg`)
-  5. Experience Comfort With Our Luxury Range of Buses (`bus-collage.jpg`, top/bottom cropped slightly via `.hero-slide-bg-cropped`)
-- Hero Phone/WhatsApp/Email action pills are completely translucent (`rgba(255, 255, 255, 0.14)` + `backdrop-filter: blur(14px)`).
-- Footer icons have no white background and matching color borders (`#00AEEF` Phone, `#EF2B00` Mail, `#22C55E` WhatsApp).
+- Fixed `.polaroid-bottom` in `src/styles/app.css` to stack `.polaroid-sublabel` above left-aligned `.card-actions`, preventing the WhatsApp `.action-pill` from shifting out from under the cursor on hover (eliminates infinite expand/collapse flicker).
+- Enlarged `.hero-picnic-polaroid` (`clamp(210px, 19vw, 255px)`, `1:1` photo aspect ratio with classic thick Polaroid bottom chin) and expanded `.hero-picnic-grid` to `0.88fr 1.12fr` on desktop.
 - `npm run build` succeeds cleanly; Vite dev server running at `http://localhost:5173/`.
 
 ## Design Guidelines
@@ -45,4 +39,5 @@ Marketing and enquiry website for **Shree Om Sai Tours & Travels** (25+ years in
 - 2026-12-02 — Frontend Coder Node — Transparent header icons, flat cards, and left-to-right hover label reveal on Phone/WhatsApp pills — commit 108c9d5.
 - 2026-12-02 — Frontend Designer & Coder Node — Added subtle seamless India & World travel doodle background — commit 0ef5a69.
 - 2026-12-02 — Frontend Designer & Coder Node — Pinned Polaroid tour cards with 8 destination photos, click-to-enlarge split Spotlight modal, and borderless subscript contact icons — commit a6ae358.
-- 2026-12-02 — Frontend Designer & Coder Node — Added School Picnics Polaroid banner & cropped Luxury Bus Collage banner, translucent hero buttons, and border-only footer icons.
+- 2026-12-02 — Frontend Designer & Coder Node — Added School Picnics Polaroid banner & cropped Luxury Bus Collage banner, translucent hero buttons, and border-only footer icons — commit ddb022c.
+- 2026-12-02 — Frontend Coder Node — Fixed Polaroid card WhatsApp hover flicker and enlarged School Picnic banner Polaroids to exact 1:1 Polaroid ratio.
