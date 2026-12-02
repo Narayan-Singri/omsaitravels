@@ -25,7 +25,11 @@ body {
   background-size: 800px 800px;
   background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+main {
+  padding-top: 72px;
 }
 
 a {
@@ -406,15 +410,18 @@ p {
   color: var(--color-surface);
 }
 
-/* Single Liquid-Glass Sticky Header */
+/* Single Liquid-Glass Fixed Header */
 .site-header {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
   z-index: 40;
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.68) 0%,
-    rgba(255, 255, 255, 0.48) 100%
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.54) 100%
   );
   backdrop-filter: blur(22px) saturate(180%);
   -webkit-backdrop-filter: blur(22px) saturate(180%);
@@ -514,19 +521,8 @@ p {
 }
 
 .nav-mobile {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 100%;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.74) 0%,
-    rgba(255, 255, 255, 0.58) 100%
-  );
-  backdrop-filter: blur(22px) saturate(180%);
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.55);
-  box-shadow: 0 12px 32px rgba(20, 24, 28, 0.12);
+  background: transparent;
+  border-top: 1px solid rgba(20, 24, 28, 0.08);
   padding: var(--space-4) var(--container-pad) var(--space-5);
 }
 
