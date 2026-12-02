@@ -6,6 +6,7 @@ import { SITE_CONFIG } from '../config';
 const SLIDES = [
   {
     id: 'travel-motto',
+    type: 'image',
     image: 'assets/images/hero-india-abstract.jpg',
     alt: 'Abstract Indian travel landmarks featuring Taj Mahal, Qutub Minar, beaches, mountains, luxury bus and car',
     badge: '25+ Years in Business · 1,000,000+ Happy Customers',
@@ -18,6 +19,7 @@ const SLIDES = [
   },
   {
     id: 'nepal-trip',
+    type: 'image',
     image: 'assets/images/hero-nepal.jpg',
     alt: 'Scenic Himalayan peaks, Pokhara lake and temple rooftops in Nepal at golden hour',
     badge: 'Upcoming · Limited Seats · February 2027',
@@ -30,6 +32,7 @@ const SLIDES = [
   },
   {
     id: 'ujjain-trip',
+    type: 'image',
     image: 'assets/images/hero-ujjain.jpg',
     alt: 'Sacred riverside temple spires and glowing ghats in Ujjain and Omkareshwar at twilight',
     badge: 'Upcoming · Limited Seats · Mid / Late Dec 2026',
@@ -38,6 +41,36 @@ const SLIDES = [
     subtitle:
       'Sacred Mahakaleshwar & Omkareshwar Jyotirlinga darshan by luxury AC coach from Maharashtra.',
     waReason: 'Ujjain & Omkareshwar Yatra (Mid/Late December 2026)',
+    showEmail: false
+  },
+  {
+    id: 'school-picnics',
+    type: 'picnic-polaroids',
+    badge: 'School & College Picnics · Safe & Fun',
+    badgeClass: 'badge-yellow',
+    title: 'Enjoyable School Picnics & Tours',
+    subtitle:
+      'Comfortable, GPS-tracked, CCTV-equipped rides with experienced drivers for memorable school & college excursions.',
+    waReason: 'School & College Picnic Bus Booking',
+    showEmail: false,
+    polaroids: [
+      { src: 'assets/images/picnic-1.jpg', alt: 'Happy students enjoying bus ride on school picnic', label: 'Fun Journeys' },
+      { src: 'assets/images/picnic-2.jpg', alt: 'Students smiling inside school picnic coach', label: 'Safe & Guided' },
+      { src: 'assets/images/picnic-3.jpg', alt: 'Excited students cheering on school tour bus', label: 'Comfortable Rides' }
+    ]
+  },
+  {
+    id: 'luxury-buses',
+    type: 'image',
+    cropped: true,
+    image: 'assets/images/bus-collage.jpg',
+    alt: 'Shree Om Sai luxury bus fleet exterior and interior views',
+    badge: 'Modern Luxury Fleet · AC Push-Back Coaches',
+    badgeClass: 'badge-purple',
+    title: 'Experience Comfort With Our Luxury Range of Buses',
+    subtitle:
+      'Push-back captain seats, ambient LED cabin lighting, onboard Wi-Fi, TVs, CCTV security, and per-seat USB charging.',
+    waReason: 'Luxury Bus Booking',
     showEmail: false
   }
 ];
@@ -80,19 +113,21 @@ export default function HeroCarousel() {
           return (
             <div
               key={slide.id}
-              className={`hero-slide${active ? ' is-active' : ''}`}
+              className={`hero-slide${active ? ' is-active' : ''}${slide.type === 'picnic-polaroids' ? ' hero-slide-picnic' : ''}`}
               aria-hidden={!active}
             >
-              <img
-                src={slide.image}
-                alt={slide.alt}
-                className="hero-slide-bg"
-                width="1600"
-                height="900"
-              />
+              {slide.type === 'image' && (
+                <img
+                  src={slide.image}
+                  alt={slide.alt}
+                  className={`hero-slide-bg${slide.cropped ? ' hero-slide-bg-cropped' : ''}`}
+                  width="1600"
+                  height="900"
+                />
+              )}
               <div className="hero-slide-scrim" aria-hidden="true" />
 
-              <div className="container hero-slide-content">
+              <div className={`container hero-slide-content${slide.type === 'picnic-polaroids' ? ' hero-picnic-grid' : ''}`}>
                 <div className="hero-slide-box">
                   <span className={`badge ${slide.badgeClass}`}>{slide.badge}</span>
                   <h1 className="hero-slide-title">{slide.title}</h1>
@@ -134,6 +169,18 @@ export default function HeroCarousel() {
                     )}
                   </div>
                 </div>
+
+                {slide.type === 'picnic-polaroids' && (
+                  <div className="hero-picnic-collage" aria-hidden="true">
+                    {slide.polaroids.map((p, idx) => (
+                      <div className={`hero-picnic-polaroid hero-picnic-polaroid-${idx + 1}`} key={p.src}>
+                        <span className="polaroid-pin" />
+                        <img src={p.src} alt={p.alt} width="400" height="300" />
+                        <span>{p.label}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
           );

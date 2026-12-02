@@ -1,15 +1,19 @@
 # context.md — Shree Om Sai Tours & Travels Website
 
-Last updated: 2026-12-02 by Manager Node (Pinned Polaroid Gallery, Spotlight Modal & Subscript Contact Icons)
+Last updated: 2026-12-02 by Manager Node (Translucent Hero Buttons, Border-Only Footer Icons, School Picnic & Luxury Bus Banners)
 
 ## Project Summary
-Marketing and enquiry website for **Shree Om Sai Tours & Travels** (25+ years in business, 1,000,000+ happy customers, Maharashtra-based bus-rental, ticketing, and tour-packages operator). Built with **React + Vite + `react-icons`** (no backend/checkout — all booking CTAs resolve to Call or WhatsApp). Current status: **DONE — Pinned Polaroid tour cards with real destination photography, click-to-enlarge split Spotlight modal, and borderless/shadowless subscript contact icons.**
+Marketing and enquiry website for **Shree Om Sai Tours & Travels** (25+ years in business, 1,000,000+ happy customers, Maharashtra-based bus-rental, ticketing, and tour-packages operator). Built with **React + Vite + `react-icons`** (no backend/checkout — all booking CTAs resolve to Call or WhatsApp). Current status: **DONE — 5-slide Hero Carousel (including School Picnics Polaroid collage & cropped Luxury Bus Collage), completely translucent hero buttons, and transparent border-only footer icons.**
 
 ## Current State
-- Added 8 destination photos (`public/assets/images/pkg-*.jpg`) for Ashtavinayak, Kashmir, Rameshwaram, Tirupati, Kamakhya Temple, Odisha, Gujarat (Somnath & Dwarka), and Varanasi.
-- Styled all 10 tour cards (2 Upcoming + 8 Core Yatras) as pinned Polaroid photos with push-pins, thick white top/bottom borders, title on top, and Call/WhatsApp hover-expand pills on bottom.
-- Added `src/components/PolaroidSpotlightModal.jsx`: clicking any Polaroid photo smoothly animates the enlarged title, description, and Call/WhatsApp buttons onto the left (~42%) and the enlarged pinned Polaroid onto the right (~58%).
-- Updated `#contact` Direct Contact Channels icons to have zero border/drop-shadow and added subscripts `1` and `2` (`.phone-sub`) beside the two Phone icons.
+- `src/components/HeroCarousel.jsx` now has 5 slides:
+  1. Travel & Our Motto (`hero-india-abstract.jpg`)
+  2. Nepal Yatra Special (`hero-nepal.jpg`)
+  3. Ujjain & Omkareshwar Yatra (`hero-ujjain.jpg`)
+  4. Enjoyable School Picnics & Tours (CSS 3-photo Polaroid collage using `picnic-1.jpg`, `picnic-2.jpg`, `picnic-3.jpg`)
+  5. Experience Comfort With Our Luxury Range of Buses (`bus-collage.jpg`, top/bottom cropped slightly via `.hero-slide-bg-cropped`)
+- Hero Phone/WhatsApp/Email action pills are completely translucent (`rgba(255, 255, 255, 0.14)` + `backdrop-filter: blur(14px)`).
+- Footer icons have no white background and matching color borders (`#00AEEF` Phone, `#EF2B00` Mail, `#22C55E` WhatsApp).
 - `npm run build` succeeds cleanly; Vite dev server running at `http://localhost:5173/`.
 
 ## Design Guidelines
@@ -40,4 +44,5 @@ Marketing and enquiry website for **Shree Om Sai Tours & Travels** (25+ years in
 - 2026-12-02 — Frontend Coder Node — Translucent glass icon-only CTAs, CountUp stats, scroll-reveal animations, and message-bubble bus icon — commit 233282e.
 - 2026-12-02 — Frontend Coder Node — Transparent header icons, flat cards, and left-to-right hover label reveal on Phone/WhatsApp pills — commit 108c9d5.
 - 2026-12-02 — Frontend Designer & Coder Node — Added subtle seamless India & World travel doodle background — commit 0ef5a69.
-- 2026-12-02 — Frontend Designer & Coder Node — Pinned Polaroid tour cards with 8 destination photos, click-to-enlarge split Spotlight modal, and borderless subscript contact icons.
+- 2026-12-02 — Frontend Designer & Coder Node — Pinned Polaroid tour cards with 8 destination photos, click-to-enlarge split Spotlight modal, and borderless subscript contact icons — commit a6ae358.
+- 2026-12-02 — Frontend Designer & Coder Node — Added School Picnics Polaroid banner & cropped Luxury Bus Collage banner, translucent hero buttons, and border-only footer icons.

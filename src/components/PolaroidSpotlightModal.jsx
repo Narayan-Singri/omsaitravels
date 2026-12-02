@@ -101,3 +101,4 @@ export default function PolaroidSpotlightModal({ tour, onClose }) {
     </div>
   );
 }
+

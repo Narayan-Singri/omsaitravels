@@ -586,17 +586,17 @@ export default function App() {
                 Connect With Us
               </h4>
               <div className="icon-btn-group">
-                <a href={`tel:${phonePrimary}`} className="icon-btn icon-btn-dark" aria-label="Call Us" title="Call Us">
+                <a href={`tel:${phonePrimary}`} className="footer-icon-btn footer-icon-phone" aria-label="Call Us" title="Call Us">
                   <PhoneIcon size={20} />
                 </a>
-                <a href={`mailto:${email}`} className="icon-btn icon-btn-dark" aria-label="Email Us" title="Email Us">
+                <a href={`mailto:${email}`} className="footer-icon-btn footer-icon-mail" aria-label="Email Us" title="Email Us">
                   <MailIcon size={20} />
                 </a>
                 <a
                   href={SITE_CONFIG.buildWhatsAppUrl('bus rental and tour packages')}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="icon-btn icon-btn-dark"
+                  className="footer-icon-btn footer-icon-wa"
                   aria-label="WhatsApp Us"
                   title="WhatsApp Us"
                 >
