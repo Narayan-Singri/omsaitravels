@@ -188,10 +188,13 @@ export default function App() {
       <header className="site-header">
         <div className="container header-inner">
           <a href="#top" className="brand-logo" aria-label="Shree Om Sai Tours and Travels Home">
-            <span className="brand-name">
-              Shree <span className="brand-om-sai">OM SAI</span> Tours &amp; Travels
-            </span>
-            <span className="brand-tag">LUXURY BUS RENTALS &amp; PAN-INDIA TOURS</span>
+            <img
+              src="assets/images/logo.png"
+              alt="Shree Om Sai Tours & Travels"
+              className="brand-logo-img"
+              width="210"
+              height="52"
+            />
           </a>
 
           <nav className="nav-desktop" aria-label="Primary Navigation">

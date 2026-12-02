@@ -438,32 +438,21 @@ p {
 }
 
 .brand-logo {
-  display: flex;
-  flex-direction: column;
+  display: inline-flex;
+  align-items: center;
   text-decoration: none;
-  line-height: 1.1;
+  flex-shrink: 0;
 }
 
 .brand-logo:hover {
   text-decoration: none;
 }
 
-.brand-name {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(1rem, 2vw, 1.25rem);
-  color: var(--color-ink);
-}
-
-.brand-name .brand-om-sai {
-  color: var(--color-red);
-}
-
-.brand-tag {
-  font-size: 0.7rem;
-  font-weight: 600;
-  color: var(--color-teal);
-  letter-spacing: 0.04em;
+.brand-logo-img {
+  height: clamp(38px, 5vw, 52px);
+  width: auto;
+  display: block;
+  object-fit: contain;
 }
 
 .nav-desktop {
