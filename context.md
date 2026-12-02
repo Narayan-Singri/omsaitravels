@@ -42,4 +42,5 @@ Marketing and enquiry website for **Shree Om Sai Tours & Travels** (25+ years in
 - 2026-12-02 — Frontend Designer & Coder Node — Added School Picnics Polaroid banner & cropped Luxury Bus Collage banner, translucent hero buttons, and border-only footer icons — commit ddb022c.
 - 2026-12-02 — Frontend Coder Node — Fixed Polaroid card WhatsApp hover flicker and enlarged School Picnic banner Polaroids to exact 1:1 Polaroid ratio — commit f73693f.
 - 2026-12-02 — Frontend Coder Node — Moved Polaroid subtitle under title, right-aligned Phone/WhatsApp pills, and added interactive Bus Tour pill to Luxury Bus banner — commit bd22039.
-- 2026-12-02 — Frontend Coder Node — Replaced EnquiryForm "Request a Callback" text button with circular phone `CallbackIcon` button.
+- 2026-12-02 — Frontend Coder Node — Replaced EnquiryForm "Request a Callback" text button with circular phone `CallbackIcon` button — commit 78ac949.
+- 2026-12-02 — Frontend Coder Node — Restored yellow `.btn-yellow` in EnquiryForm with `"Request a"` + `CallbackIcon`.

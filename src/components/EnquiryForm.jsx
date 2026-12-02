@@ -110,11 +110,11 @@ export default function EnquiryForm() {
       <div style={{ marginTop: 'var(--space-4)' }}>
         <button
           type="submit"
-          className="callback-icon-btn"
+          className="btn btn-yellow"
           aria-label="Request a Callback"
-          title="Request a Callback"
         >
-          <CallbackIcon size={28} />
+          <span>Request a</span>
+          <CallbackIcon size={20} />
         </button>
       </div>
 
