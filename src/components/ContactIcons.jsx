@@ -82,3 +82,21 @@ export function PhoneIcon({ size = 22 }) {
   );
 }
 
+export function CallbackIcon({ size = 26 }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 32 32"
+      fill="none"
+      aria-hidden="true"
+    >
+      <circle cx="16" cy="16" r="13" stroke="currentColor" strokeWidth="2.6" />
+      <path
+        d="M11.6 10.1c.4-.4 1-.4 1.4 0l1.6 1.6c.4.4.4 1 0 1.4l-.8.8c.5 1.1 1.4 2 2.5 2.5l.8-.8c.4-.4 1-.4 1.4 0l1.6 1.6c.4.4.4 1 0 1.4l-.9.9c-.8.8-2 1-3 .5-2.6-1.3-4.7-3.4-6-6-.5-1-.3-2.2.5-3l.9-.9Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+

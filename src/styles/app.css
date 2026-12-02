@@ -1356,6 +1356,25 @@ p {
   font-weight: 600;
 }
 
+.callback-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  border: none;
+  background: transparent;
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+
+.callback-icon-btn:hover {
+  transform: translateY(-2px);
+  background-color: rgba(20, 24, 28, 0.06);
+}
+
 .footer-icon-btn {
   display: inline-flex;
   align-items: center;

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { WhatsAppIcon } from './ContactIcons';
+import { CallbackIcon, WhatsAppIcon } from './ContactIcons';
 import { SITE_CONFIG } from '../config';
 
 export default function EnquiryForm() {
@@ -108,7 +108,14 @@ export default function EnquiryForm() {
       </div>
 
       <div style={{ marginTop: 'var(--space-4)' }}>
-        <button type="submit" className="btn btn-yellow">Request a Callback</button>
+        <button
+          type="submit"
+          className="callback-icon-btn"
+          aria-label="Request a Callback"
+          title="Request a Callback"
+        >
+          <CallbackIcon size={28} />
+        </button>
       </div>
 
       {submitted && (
