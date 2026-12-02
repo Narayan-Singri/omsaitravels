@@ -44,4 +44,5 @@ Marketing and enquiry website for **Shree Om Sai Tours & Travels** (25+ years in
 - 2026-12-02 — Frontend Coder Node — Moved Polaroid subtitle under title, right-aligned Phone/WhatsApp pills, and added interactive Bus Tour pill to Luxury Bus banner — commit bd22039.
 - 2026-12-02 — Frontend Coder Node — Replaced EnquiryForm "Request a Callback" text button with circular phone `CallbackIcon` button — commit 78ac949.
 - 2026-12-02 — Frontend Coder Node — Restored yellow `.btn-yellow` in EnquiryForm with `"Request a"` + `CallbackIcon` — commit 5028dfc.
-- 2026-12-02 — Frontend Coder Node — Updated `CallbackIcon` to smooth rounded handset inside circle matching client reference.
+- 2026-12-02 — Frontend Coder Node — Updated `CallbackIcon` to smooth rounded handset inside circle matching client reference — commit a9282ab.
+- 2026-12-02 — Frontend Coder Node — Replaced `public/assets/images/travel-doodle.svg` with client-provided 800×800 white-on-light-grey (`#E3E1DC`) seamless travel doodle SVG.

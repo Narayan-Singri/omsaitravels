@@ -19,10 +19,10 @@ body {
   font-size: var(--text-base);
   line-height: 1.6;
   color: var(--color-ink);
-  background-color: #F4F3EF;
+  background-color: #E3E1DC;
   background-image: url('/assets/images/travel-doodle.svg');
   background-repeat: repeat;
-  background-size: 520px 520px;
+  background-size: 800px 800px;
   background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
@@ -1196,7 +1196,7 @@ p {
 }
 
 .section-alt {
-  background-color: rgba(255, 255, 255, 0.72);
+  background-color: rgba(227, 225, 220, 0.35);
   border-top: 1px solid var(--color-border);
   border-bottom: 1px solid var(--color-border);
 }
