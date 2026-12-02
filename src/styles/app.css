@@ -514,8 +514,19 @@ p {
 }
 
 .nav-mobile {
-  background-color: var(--color-surface);
-  border-bottom: 1px solid var(--color-border);
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.74) 0%,
+    rgba(255, 255, 255, 0.58) 100%
+  );
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 12px 32px rgba(20, 24, 28, 0.12);
   padding: var(--space-4) var(--container-pad) var(--space-5);
 }
 
@@ -706,6 +717,19 @@ p {
   justify-content: center;
 }
 
+.hero-picnic-polaroid {
+  position: absolute;
+  background: #FFFFFF;
+  padding: 12px 12px 14px;
+  border-radius: 3px;
+  border: 0;
+  box-shadow: 0 18px 36px rgba(11, 14, 17, 0.45);
+  cursor: pointer;
+  transition: transform 460ms cubic-bezier(0.22, 1.2, 0.36, 1),
+              opacity 300ms ease,
+              box-shadow 300ms ease;
+}
+
 @media (max-width: 899px) {
   .hero-slide-picnic .hero-slide-content {
     position: relative;
@@ -723,48 +747,61 @@ p {
     inset: 0;
     height: 100%;
     z-index: 1;
-    opacity: 0.42;
+    opacity: 0.56;
     pointer-events: auto;
+  }
+  .hero-picnic-polaroid {
+    width: clamp(205px, 56vw, 255px);
+  }
+  .hero-picnic-polaroid.is-front {
+    z-index: 3;
+    transform: translate(0, 0) rotate(1.5deg) scale(1.06);
+    box-shadow: 0 24px 48px rgba(11, 14, 17, 0.55);
+  }
+  .hero-picnic-polaroid.is-back-left {
+    z-index: 1;
+    transform: translate(-34%, 14px) rotate(-10deg) scale(0.92);
+    opacity: 0.92;
+  }
+  .hero-picnic-polaroid.is-back-right {
+    z-index: 2;
+    transform: translate(34%, 10px) rotate(10deg) scale(0.94);
+    opacity: 0.95;
   }
 }
 
 @media (min-width: 900px) {
-  .hero-picnic-collage {
-    height: 420px;
+  .hero-picnic-grid {
+    grid-template-columns: 0.88fr 1.12fr;
   }
-}
-
-.hero-picnic-polaroid {
-  position: absolute;
-  width: clamp(165px, 44vw, 245px);
-  background: #FFFFFF;
-  padding: 12px 12px 14px;
-  border-radius: 3px;
-  border: 0;
-  box-shadow: 0 18px 36px rgba(11, 14, 17, 0.45);
-  cursor: pointer;
-  transition: transform 460ms cubic-bezier(0.22, 1.2, 0.36, 1),
-              z-index 0ms,
-              opacity 300ms ease,
-              box-shadow 300ms ease;
-}
-
-.hero-picnic-polaroid.is-front {
-  z-index: 3;
-  transform: translate(0, 0) rotate(1.5deg) scale(1.04);
-  box-shadow: 0 24px 48px rgba(11, 14, 17, 0.55);
-}
-
-.hero-picnic-polaroid.is-back-left {
-  z-index: 1;
-  transform: translate(-36%, 14px) rotate(-10deg) scale(0.9);
-  opacity: 0.92;
-}
-
-.hero-picnic-polaroid.is-back-right {
-  z-index: 2;
-  transform: translate(36%, 10px) rotate(10deg) scale(0.92);
-  opacity: 0.95;
+  .hero-picnic-collage {
+    height: 440px;
+  }
+  .hero-picnic-polaroid {
+    width: clamp(210px, 19vw, 255px);
+    padding: 14px 14px 16px;
+  }
+  .hero-picnic-polaroid:nth-child(1) {
+    left: 0;
+    top: 48px;
+    transform: rotate(-7deg);
+    z-index: 1;
+    opacity: 1;
+  }
+  .hero-picnic-polaroid:nth-child(2) {
+    left: 50%;
+    top: 76px;
+    transform: translateX(-50%) rotate(2deg);
+    z-index: 3;
+    opacity: 1;
+  }
+  .hero-picnic-polaroid:nth-child(3) {
+    right: 0;
+    top: 32px;
+    transform: rotate(7deg);
+    z-index: 2;
+    opacity: 1;
+  }
 }
 
 .hero-picnic-polaroid img {
