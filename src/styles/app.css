@@ -128,21 +128,37 @@ p {
   width: 44px;
   height: 44px;
   border-radius: var(--radius-md);
-  border: 1px solid rgba(20, 24, 28, 0.1);
-  background-color: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(8px);
+  border: 1px solid transparent;
+  background-color: transparent;
   transition: background-color var(--dur-fast) var(--ease-out),
-              border-color var(--dur-fast) var(--ease-out),
-              transform var(--dur-fast) var(--ease-out),
-              box-shadow var(--dur-fast) var(--ease-out);
+              transform var(--dur-fast) var(--ease-out);
 }
 
 .icon-btn:hover {
   text-decoration: none;
   transform: translateY(-2px);
-  background-color: var(--color-surface);
-  border-color: var(--color-teal);
-  box-shadow: var(--shadow-sm);
+  background-color: rgba(255, 255, 255, 0.28);
+}
+
+.header-bus-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: var(--color-purple);
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out),
+              transform var(--dur-fast) var(--ease-out);
+}
+
+.header-bus-btn:hover {
+  transform: translateY(-2px);
+  background-color: rgba(255, 255, 255, 0.28);
 }
 
 .icon-btn-dark {
@@ -152,6 +168,84 @@ p {
 .icon-btn-dark:hover {
   background-color: var(--color-surface);
   border-color: var(--color-yellow);
+}
+
+/* Expand-on-Hover Action Pill (Phone in Blue, WhatsApp in Green) */
+.action-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  height: 44px;
+  padding: 0 11px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background: rgba(255, 255, 255, 0.88);
+  cursor: pointer;
+  text-decoration: none;
+  overflow: hidden;
+  transition: background-color 260ms var(--ease-out),
+              border-color 260ms var(--ease-out),
+              padding 280ms var(--ease-out);
+}
+
+.action-pill:hover,
+.action-pill:focus-visible {
+  text-decoration: none;
+  padding-right: 16px;
+  background: rgba(255, 255, 255, 0.98);
+}
+
+.action-pill-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 280ms var(--ease-out);
+}
+
+.action-pill-label {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  white-space: nowrap;
+  max-width: 0;
+  opacity: 0;
+  margin-left: 0;
+  transform: translateX(-8px);
+  transition: max-width 280ms var(--ease-out),
+              opacity 240ms var(--ease-out),
+              margin-left 280ms var(--ease-out),
+              transform 280ms var(--ease-out);
+}
+
+.action-pill:hover .action-pill-label,
+.action-pill:focus-visible .action-pill-label {
+  max-width: 110px;
+  opacity: 1;
+  margin-left: 8px;
+  transform: translateX(0);
+}
+
+.action-pill-phone {
+  color: #00AEEF;
+}
+.action-pill-phone:hover {
+  border-color: #00AEEF;
+}
+
+.action-pill-wa {
+  color: #22C55E;
+}
+.action-pill-wa:hover {
+  border-color: #22C55E;
+}
+
+.action-pill-mail {
+  color: #EF2B00;
+}
+.action-pill-mail:hover {
+  border-color: #EF2B00;
 }
 
 /* Translucent Whitish Glass Icon-Only Action Buttons */
@@ -621,13 +715,12 @@ p {
 
 .card-service {
   transition: transform var(--dur-fast) var(--ease-out),
-              box-shadow var(--dur-fast) var(--ease-out),
               border-color var(--dur-fast) var(--ease-out);
 }
 
 .card-service:hover {
   transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
+  box-shadow: none;
   border-color: var(--color-teal);
 }
 
@@ -740,7 +833,7 @@ p {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: var(--space-5);
-  box-shadow: var(--shadow-sm);
+  box-shadow: none;
   display: flex;
   flex-direction: column;
   justify-content: space-between;

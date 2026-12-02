@@ -100,33 +100,36 @@ export default function HeroCarousel() {
                   <div className="hero-actions">
                     <a
                       href={`tel:${phonePrimary}`}
-                      className="icon-glass-btn"
+                      className="action-pill action-pill-phone"
                       aria-label="Call Now"
                       title="Call Now"
                       tabIndex={active ? 0 : -1}
                     >
-                      <PhoneIcon size={24} />
+                      <span className="action-pill-icon"><PhoneIcon size={22} /></span>
+                      <span className="action-pill-label">Phone</span>
                     </a>
                     <a
                       href={SITE_CONFIG.buildWhatsAppUrl(slide.waReason)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="icon-glass-btn"
+                      className="action-pill action-pill-wa"
                       aria-label="WhatsApp Enquiry"
                       title="WhatsApp Enquiry"
                       tabIndex={active ? 0 : -1}
                     >
-                      <WhatsAppIcon size={24} />
+                      <span className="action-pill-icon"><WhatsAppIcon size={22} /></span>
+                      <span className="action-pill-label">WhatsApp</span>
                     </a>
                     {slide.showEmail && (
                       <a
                         href={`mailto:${email}`}
-                        className="icon-glass-btn"
+                        className="action-pill action-pill-mail"
                         aria-label="Email Desk"
                         title="Email Desk"
                         tabIndex={active ? 0 : -1}
                       >
-                        <MailIcon size={24} />
+                        <span className="action-pill-icon"><MailIcon size={22} /></span>
+                        <span className="action-pill-label">Email</span>
                       </a>
                     )}
                   </div>

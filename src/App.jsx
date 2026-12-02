@@ -164,7 +164,7 @@ export default function App() {
           <nav className="nav-desktop" aria-label="Primary Navigation">
             <button
               type="button"
-              className="bus-bubble-btn"
+              className="header-bus-btn"
               onClick={() => setBusModalOpen(true)}
               aria-label="View Travel Partner / Bus"
               title="View Travel Partner / Bus"
@@ -218,7 +218,7 @@ export default function App() {
             <div className="icon-btn-group">
               <button
                 type="button"
-                className="bus-bubble-btn"
+                className="header-bus-btn"
                 onClick={() => {
                   setMobileNavOpen(false);
                   setBusModalOpen(true);
@@ -328,21 +328,23 @@ export default function App() {
                     <div className="card-actions">
                       <a
                         href={`tel:${svc.phone}`}
-                        className="icon-glass-btn"
+                        className="action-pill action-pill-phone"
                         aria-label={`Call about ${svc.title}`}
                         title="Call Us"
                       >
-                        <PhoneIcon size={20} />
+                        <span className="action-pill-icon"><PhoneIcon size={20} /></span>
+                        <span className="action-pill-label">Phone</span>
                       </a>
                       <a
                         href={SITE_CONFIG.buildWhatsAppUrl(svc.waReason)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="icon-glass-btn"
+                        className="action-pill action-pill-wa"
                         aria-label={`WhatsApp about ${svc.title}`}
                         title="WhatsApp Enquiry"
                       >
-                        <WhatsAppIcon size={20} />
+                        <span className="action-pill-icon"><WhatsAppIcon size={20} /></span>
+                        <span className="action-pill-label">WhatsApp</span>
                       </a>
                     </div>
                   </article>
@@ -385,21 +387,23 @@ export default function App() {
                   <div className="card-actions">
                     <a
                       href={`tel:${phonePrimary}`}
-                      className="icon-glass-btn"
+                      className="action-pill action-pill-phone"
                       aria-label="Call about Ujjain & Omkareshwar Yatra"
                       title="Call Now"
                     >
-                      <PhoneIcon size={20} />
+                      <span className="action-pill-icon"><PhoneIcon size={20} /></span>
+                      <span className="action-pill-label">Phone</span>
                     </a>
                     <a
                       href={SITE_CONFIG.buildWhatsAppUrl('Ujjain & Omkareshwar Yatra (Mid/Late December 2026)')}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="icon-glass-btn"
+                      className="action-pill action-pill-wa"
                       aria-label="WhatsApp about Ujjain & Omkareshwar Yatra"
                       title="WhatsApp Enquiry"
                     >
-                      <WhatsAppIcon size={20} />
+                      <span className="action-pill-icon"><WhatsAppIcon size={20} /></span>
+                      <span className="action-pill-label">WhatsApp</span>
                     </a>
                   </div>
                 </div>
@@ -426,21 +430,23 @@ export default function App() {
                   <div className="card-actions">
                     <a
                       href={`tel:${phonePrimary}`}
-                      className="icon-glass-btn"
+                      className="action-pill action-pill-phone"
                       aria-label="Call about Nepal Yatra"
                       title="Call Now"
                     >
-                      <PhoneIcon size={20} />
+                      <span className="action-pill-icon"><PhoneIcon size={20} /></span>
+                      <span className="action-pill-label">Phone</span>
                     </a>
                     <a
                       href={SITE_CONFIG.buildWhatsAppUrl('Nepal Trip (February 2027)')}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="icon-glass-btn"
+                      className="action-pill action-pill-wa"
                       aria-label="WhatsApp about Nepal Yatra"
                       title="WhatsApp Enquiry"
                     >
-                      <WhatsAppIcon size={20} />
+                      <span className="action-pill-icon"><WhatsAppIcon size={20} /></span>
+                      <span className="action-pill-label">WhatsApp</span>
                     </a>
                   </div>
                 </div>
@@ -463,21 +469,23 @@ export default function App() {
                   <div className="card-actions">
                     <a
                       href={`tel:${phonePrimary}`}
-                      className="icon-glass-btn"
+                      className="action-pill action-pill-phone"
                       aria-label={`Call about ${pkg.title}`}
                       title="Call Us"
                     >
-                      <PhoneIcon size={20} />
+                      <span className="action-pill-icon"><PhoneIcon size={20} /></span>
+                      <span className="action-pill-label">Phone</span>
                     </a>
                     <a
                       href={SITE_CONFIG.buildWhatsAppUrl(pkg.waReason)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="icon-glass-btn"
+                      className="action-pill action-pill-wa"
                       aria-label={`WhatsApp about ${pkg.title}`}
                       title="WhatsApp Enquiry"
                     >
-                      <WhatsAppIcon size={20} />
+                      <span className="action-pill-icon"><WhatsAppIcon size={20} /></span>
+                      <span className="action-pill-label">WhatsApp</span>
                     </a>
                   </div>
                 </article>

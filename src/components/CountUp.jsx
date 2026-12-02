@@ -53,3 +53,4 @@ export default function CountUp({ end, suffix = '', duration = 1600 }) {
     </span>
   );
 }
+
