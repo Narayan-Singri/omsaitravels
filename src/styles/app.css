@@ -252,6 +252,13 @@ p {
   border-color: #EF2B00;
 }
 
+.action-pill-bus {
+  color: var(--color-yellow);
+}
+.action-pill-bus:hover {
+  border-color: var(--color-yellow);
+}
+
 /* Translucent Whitish Glass Icon-Only Action Buttons */
 .icon-glass-btn {
   display: inline-flex;
@@ -907,10 +914,16 @@ p {
 
 .polaroid-top {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 0.5rem;
   margin-bottom: 0.65rem;
+}
+
+.polaroid-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
 }
 
 .polaroid-title {
@@ -948,18 +961,12 @@ p {
 .polaroid-bottom {
   margin-top: 0.85rem;
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.5rem;
-}
-
-.polaroid-bottom .action-pill:hover .action-pill-label,
-.polaroid-bottom .action-pill:focus-visible .action-pill-label {
-  max-width: 96px;
+  align-items: center;
+  justify-content: flex-end;
 }
 
 .polaroid-sublabel {
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   font-weight: 700;
   color: var(--color-ink-muted);
   text-transform: uppercase;

@@ -1,13 +1,13 @@
 # context.md — Shree Om Sai Tours & Travels Website
 
-Last updated: 2026-12-02 by Manager Node (Polaroid Ratio & Hover Glitch Fix)
+Last updated: 2026-12-02 by Manager Node (Polaroid Subtitle Placement & Luxury Bus Banner Bus Tour Button)
 
 ## Project Summary
-Marketing and enquiry website for **Shree Om Sai Tours & Travels** (25+ years in business, 1,000,000+ happy customers, Maharashtra-based bus-rental, ticketing, and tour-packages operator). Built with **React + Vite + `react-icons`** (no backend/checkout — all booking CTAs resolve to Call or WhatsApp). Current status: **DONE — Fixed WhatsApp pill hover-flicker on Polaroid cards and resized School Picnic banner Polaroids to exact square-photo Polaroid ratio.**
+Marketing and enquiry website for **Shree Om Sai Tours & Travels** (25+ years in business, 1,000,000+ happy customers, Maharashtra-based bus-rental, ticketing, and tour-packages operator). Built with **React + Vite + `react-icons`** (no backend/checkout — all booking CTAs resolve to Call or WhatsApp). Current status: **DONE — Polaroid subtitle moved under title, Phone/WhatsApp anchored bottom-right without flicker, and Bus Tour hover-pill added to Luxury Bus banner.**
 
 ## Current State
-- Fixed `.polaroid-bottom` in `src/styles/app.css` to stack `.polaroid-sublabel` above left-aligned `.card-actions`, preventing the WhatsApp `.action-pill` from shifting out from under the cursor on hover (eliminates infinite expand/collapse flicker).
-- Enlarged `.hero-picnic-polaroid` (`clamp(210px, 19vw, 255px)`, `1:1` photo aspect ratio with classic thick Polaroid bottom chin) and expanded `.hero-picnic-grid` to `0.88fr 1.12fr` on desktop.
+- Moved `.polaroid-sublabel` (dates/region) directly below `.polaroid-title` inside `.polaroid-title-group`, leaving `.polaroid-bottom` with Phone & WhatsApp pills anchored cleanly to the bottom-right corner (`justify-content: flex-end`).
+- Added an interactive Bus Tour pill (`.action-pill-bus`) beside WhatsApp on the 5th Hero Carousel slide (**Experience Comfort With Our Luxury Range of Buses**) that expands on hover to show `"Bus Tour"` and opens `ScrollWorldModal`.
 - `npm run build` succeeds cleanly; Vite dev server running at `http://localhost:5173/`.
 
 ## Design Guidelines
@@ -15,7 +15,7 @@ Marketing and enquiry website for **Shree Om Sai Tours & Travels** (25+ years in
 - **Typography**: `Plus Jakarta Sans` (headings) + `Inter` (body).
 
 ## Scroll-World Spec (bus viewer)
-- Triggered by clicking either `.header-bus-btn` in the header or the floating `.bus-bubble-btn.bus-tour-fab`, scrubbing `assets/bus_tour.mp4` full-screen.
+- Triggered by clicking `.header-bus-btn` in the header, the floating `.bus-bubble-btn.bus-tour-fab`, or the Bus Tour pill on the Luxury Bus banner, scrubbing `assets/bus_tour.mp4` full-screen.
 
 ## Content Status
 - All real contact info (`9892540251`, `9167083282`, `omsaitravels.laxman@gmail.com`) and context-aware WhatsApp messages (`Hii Omsai Travels, Laxman I want to inquiry about <reason>`) are active.
@@ -40,4 +40,5 @@ Marketing and enquiry website for **Shree Om Sai Tours & Travels** (25+ years in
 - 2026-12-02 — Frontend Designer & Coder Node — Added subtle seamless India & World travel doodle background — commit 0ef5a69.
 - 2026-12-02 — Frontend Designer & Coder Node — Pinned Polaroid tour cards with 8 destination photos, click-to-enlarge split Spotlight modal, and borderless subscript contact icons — commit a6ae358.
 - 2026-12-02 — Frontend Designer & Coder Node — Added School Picnics Polaroid banner & cropped Luxury Bus Collage banner, translucent hero buttons, and border-only footer icons — commit ddb022c.
-- 2026-12-02 — Frontend Coder Node — Fixed Polaroid card WhatsApp hover flicker and enlarged School Picnic banner Polaroids to exact 1:1 Polaroid ratio.
+- 2026-12-02 — Frontend Coder Node — Fixed Polaroid card WhatsApp hover flicker and enlarged School Picnic banner Polaroids to exact 1:1 Polaroid ratio — commit f73693f.
+- 2026-12-02 — Frontend Coder Node — Moved Polaroid subtitle under title, right-aligned Phone/WhatsApp pills, and added interactive Bus Tour pill to Luxury Bus banner.

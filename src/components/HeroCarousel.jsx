@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { FaChevronLeft, FaChevronRight } from 'react-icons/fa';
+import { FaBus, FaChevronLeft, FaChevronRight } from 'react-icons/fa';
 import { MailIcon, PhoneIcon, WhatsAppIcon } from './ContactIcons';
 import { SITE_CONFIG } from '../config';
 
@@ -71,11 +71,12 @@ const SLIDES = [
     subtitle:
       'Push-back captain seats, ambient LED cabin lighting, onboard Wi-Fi, TVs, CCTV security, and per-seat USB charging.',
     waReason: 'Luxury Bus Booking',
-    showEmail: false
+    showEmail: false,
+    showBusTour: true
   }
 ];
 
-export default function HeroCarousel() {
+export default function HeroCarousel({ onOpenBusTour }) {
   const [index, setIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
@@ -166,6 +167,19 @@ export default function HeroCarousel() {
                         <span className="action-pill-icon"><MailIcon size={22} /></span>
                         <span className="action-pill-label">Email</span>
                       </a>
+                    )}
+                    {slide.showBusTour && onOpenBusTour && (
+                      <button
+                        type="button"
+                        onClick={onOpenBusTour}
+                        className="action-pill action-pill-bus"
+                        aria-label="Interactive Bus Tour"
+                        title="View Travel Partner / Bus"
+                        tabIndex={active ? 0 : -1}
+                      >
+                        <span className="action-pill-icon"><FaBus size={20} aria-hidden="true" /></span>
+                        <span className="action-pill-label">Bus Tour</span>
+                      </button>
                     )}
                   </div>
                 </div>

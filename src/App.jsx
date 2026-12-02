@@ -284,7 +284,7 @@ export default function App() {
 
       <main id="top">
         {/* Rotating Hero Banner Carousel */}
-        <HeroCarousel />
+        <HeroCarousel onOpenBusTour={() => setBusModalOpen(true)} />
 
         {/* Trust / Stats Strip with Count-Up */}
         <section className="trust-strip" aria-label="Company Highlights">
@@ -408,7 +408,10 @@ export default function App() {
                 >
                   <span className="polaroid-pin" aria-hidden="true" />
                   <div className="polaroid-top">
-                    <h3 className="polaroid-title">{pkg.title}</h3>
+                    <div className="polaroid-title-group">
+                      <h3 className="polaroid-title">{pkg.title}</h3>
+                      <span className="polaroid-sublabel">{pkg.dates}</span>
+                    </div>
                     <span className={`badge ${pkg.badgeClass}`}>Upcoming</span>
                   </div>
                   <button
@@ -426,7 +429,6 @@ export default function App() {
                     />
                   </button>
                   <div className="polaroid-bottom">
-                    <span className="polaroid-sublabel">{pkg.dates}</span>
                     <div className="card-actions" style={{ marginTop: 0 }}>
                       <a
                         href={`tel:${phonePrimary}`}
@@ -464,7 +466,10 @@ export default function App() {
                 >
                   <span className="polaroid-pin" aria-hidden="true" />
                   <div className="polaroid-top">
-                    <h3 className="polaroid-title">{pkg.title}</h3>
+                    <div className="polaroid-title-group">
+                      <h3 className="polaroid-title">{pkg.title}</h3>
+                      <span className="polaroid-sublabel">{pkg.region}</span>
+                    </div>
                   </div>
                   <button
                     type="button"
@@ -481,7 +486,6 @@ export default function App() {
                     />
                   </button>
                   <div className="polaroid-bottom">
-                    <span className="polaroid-sublabel">{pkg.region}</span>
                     <div className="card-actions" style={{ marginTop: 0 }}>
                       <a
                         href={`tel:${phonePrimary}`}
