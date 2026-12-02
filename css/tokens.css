@@ -1,0 +1,74 @@
+/* ==========================================================================
+   Design Tokens — Shree Om Sai Tours & Travels
+   Derived from fleet livery (PROMPT.md §6). Do not hardcode brand colors
+   outside this file.
+   ========================================================================== */
+
+:root {
+  /* Brand & Surface Colors */
+  --color-bg:           #FAFAF8;
+  --color-surface:      #FFFFFF;
+  --color-surface-alt:  #F3F1EC;
+  --color-ink:          #14181C;
+  --color-ink-muted:    #5A5F63;
+
+  --color-teal:         #147A85;
+  --color-teal-dark:    #0E5A63;
+  --color-teal-light:   #E6F4F6;
+
+  --color-yellow:       #F5C514;
+  --color-yellow-dark:  #D9AC0B;
+
+  --color-purple:       #5B2D91;
+  --color-purple-light: #F3EEF9;
+
+  --color-red:          #C41629;
+  --color-red-light:    #FCECEE;
+
+  --color-border:       #E7E5E0;
+  --color-success:      #157347;
+  --color-success-bg:   #E8F5EE;
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body:    'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --text-xs:   0.75rem;
+  --text-sm:   0.875rem;
+  --text-base: 1rem;
+  --text-lg:   1.125rem;
+  --text-xl:   1.25rem;
+  --text-2xl:  clamp(1.5rem, 2.5vw, 2rem);
+  --text-3xl:  clamp(1.875rem, 3.5vw, 2.75rem);
+  --text-4xl:  clamp(2.25rem, 4.5vw, 3.5rem);
+
+  /* Spacing & Layout */
+  --space-1:  0.25rem;
+  --space-2:  0.5rem;
+  --space-3:  0.75rem;
+  --space-4:  1rem;
+  --space-5:  1.5rem;
+  --space-6:  2rem;
+  --space-8:  3rem;
+  --space-10: 4rem;
+  --space-12: 5rem;
+
+  --container-max: 1280px;
+  --container-pad: clamp(1rem, 4vw, 2.5rem);
+
+  /* Architectural Radii (8–12px, never pill-shaped buttons) */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  /* Elevation */
+  --shadow-sm: 0 1px 3px rgba(20, 24, 28, 0.06);
+  --shadow-md: 0 6px 20px rgba(20, 24, 28, 0.08);
+  --shadow-lg: 0 16px 40px rgba(20, 24, 28, 0.14);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+}
