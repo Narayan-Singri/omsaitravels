@@ -102,19 +102,24 @@ export default function PromoModal() {
         <p style={{ color: 'var(--color-ink-muted)', fontSize: 'var(--text-sm)', marginBottom: 0 }}>
           {activePopup.hook}
         </p>
-        <div className="promo-actions">
-          <a href={`tel:${SITE_CONFIG.contact.phonePrimary}`} className="btn btn-yellow">
-            <PhoneIcon size={20} />
-            <span>Call Now</span>
+        <div className="icon-btn-group" style={{ marginTop: 'var(--space-4)' }}>
+          <a
+            href={`tel:${SITE_CONFIG.contact.phonePrimary}`}
+            className="icon-glass-btn"
+            aria-label="Call Now"
+            title="Call Now"
+          >
+            <PhoneIcon size={24} />
           </a>
           <a
             href={SITE_CONFIG.buildWhatsAppUrl(activePopup.waReason)}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-primary"
+            className="icon-glass-btn"
+            aria-label="WhatsApp Now"
+            title="WhatsApp Now"
           >
-            <WhatsAppIcon size={20} />
-            <span>WhatsApp Now</span>
+            <WhatsAppIcon size={24} />
           </a>
         </div>
       </div>

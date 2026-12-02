@@ -220,10 +220,11 @@ export default function ScrollWorldModal({ isOpen, onClose }) {
             href={SITE_CONFIG.buildWhatsAppUrl('Luxury Bus Booking')}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-yellow btn-sm"
+            className="icon-glass-btn"
+            aria-label="Enquire on WhatsApp"
+            title="Enquire on WhatsApp"
           >
-            <WhatsAppIcon size={18} />
-            <span>Enquire on WhatsApp</span>
+            <WhatsAppIcon size={24} />
           </a>
         </div>
         <div className="sw-modal-progress-wrap" aria-hidden="true">

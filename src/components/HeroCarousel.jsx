@@ -100,30 +100,33 @@ export default function HeroCarousel() {
                   <div className="hero-actions">
                     <a
                       href={`tel:${phonePrimary}`}
-                      className="btn btn-yellow"
+                      className="icon-glass-btn"
+                      aria-label="Call Now"
+                      title="Call Now"
                       tabIndex={active ? 0 : -1}
                     >
-                      <PhoneIcon size={20} />
-                      <span>Call Now</span>
+                      <PhoneIcon size={24} />
                     </a>
                     <a
                       href={SITE_CONFIG.buildWhatsAppUrl(slide.waReason)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn btn-primary"
+                      className="icon-glass-btn"
+                      aria-label="WhatsApp Enquiry"
+                      title="WhatsApp Enquiry"
                       tabIndex={active ? 0 : -1}
                     >
-                      <WhatsAppIcon size={20} />
-                      <span>WhatsApp Enquiry</span>
+                      <WhatsAppIcon size={24} />
                     </a>
                     {slide.showEmail && (
                       <a
                         href={`mailto:${email}`}
-                        className="btn btn-light-outline"
+                        className="icon-glass-btn"
+                        aria-label="Email Desk"
+                        title="Email Desk"
                         tabIndex={active ? 0 : -1}
                       >
-                        <MailIcon size={20} />
-                        <span>Email Desk</span>
+                        <MailIcon size={24} />
                       </a>
                     )}
                   </div>

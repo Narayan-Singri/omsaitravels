@@ -12,11 +12,13 @@ import {
   FaTrain
 } from 'react-icons/fa';
 import { MailIcon, PhoneIcon, WhatsAppIcon } from './components/ContactIcons';
-import { SITE_CONFIG } from './config';
+import CountUp from './components/CountUp';
 import EnquiryForm from './components/EnquiryForm';
 import HeroCarousel from './components/HeroCarousel';
 import PromoModal from './components/PromoModal';
 import ScrollWorldModal from './components/ScrollWorldModal';
+import { SITE_CONFIG } from './config';
+import { useScrollReveal } from './hooks/useScrollReveal';
 
 const SERVICES = [
   {
@@ -143,6 +145,8 @@ export default function App() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [busModalOpen, setBusModalOpen] = useState(false);
 
+  useScrollReveal();
+
   const { phonePrimary, phoneSecondary, email } = SITE_CONFIG.contact;
 
   return (
@@ -158,6 +162,15 @@ export default function App() {
           </a>
 
           <nav className="nav-desktop" aria-label="Primary Navigation">
+            <button
+              type="button"
+              className="bus-bubble-btn"
+              onClick={() => setBusModalOpen(true)}
+              aria-label="View Travel Partner / Bus"
+              title="View Travel Partner / Bus"
+            >
+              <FaBus aria-hidden="true" />
+            </button>
             <ul className="nav-links">
               <li><a href="#services">Services</a></li>
               <li><a href="#packages">Tour Packages</a></li>
@@ -203,6 +216,18 @@ export default function App() {
               <li><a href="#contact" onClick={() => setMobileNavOpen(false)}>Contact &amp; Enquiry</a></li>
             </ul>
             <div className="icon-btn-group">
+              <button
+                type="button"
+                className="bus-bubble-btn"
+                onClick={() => {
+                  setMobileNavOpen(false);
+                  setBusModalOpen(true);
+                }}
+                aria-label="View Travel Partner / Bus"
+                title="View Travel Partner / Bus"
+              >
+                <FaBus aria-hidden="true" />
+              </button>
               <a href={`tel:${phonePrimary}`} className="icon-btn" aria-label="Call Us" title="Call Us">
                 <PhoneIcon size={22} />
               </a>
@@ -228,22 +253,26 @@ export default function App() {
         {/* Rotating Hero Banner Carousel */}
         <HeroCarousel />
 
-        {/* Trust / Stats Strip */}
+        {/* Trust / Stats Strip with Count-Up */}
         <section className="trust-strip" aria-label="Company Highlights">
           <div className="container trust-grid">
-            <div className="trust-item">
-              <div className="trust-value">25+ Years</div>
+            <div className="trust-item" data-reveal>
+              <div className="trust-value">
+                <CountUp end={25} suffix="+ Years" />
+              </div>
               <div className="trust-label">Trusted Maharashtra &amp; Pan-India operator</div>
             </div>
-            <div className="trust-item">
-              <div className="trust-value">1,000,000+</div>
+            <div className="trust-item" data-reveal style={{ transitionDelay: '80ms' }}>
+              <div className="trust-value">
+                <CountUp end={1000000} suffix="+" duration={2000} />
+              </div>
               <div className="trust-label">Happy customers carried safely</div>
             </div>
-            <div className="trust-item">
+            <div className="trust-item" data-reveal style={{ transitionDelay: '160ms' }}>
               <div className="trust-value">Modern Fleet</div>
               <div className="trust-label">Captain seats, LED cabin, TVs, Wi-Fi &amp; USB</div>
             </div>
-            <div className="trust-item">
+            <div className="trust-item" data-reveal style={{ transitionDelay: '240ms' }}>
               <div className="trust-value">Pan-India</div>
               <div className="trust-label">Custom yatras, weddings &amp; group tours</div>
             </div>
@@ -252,7 +281,7 @@ export default function App() {
 
         {/* Luxury Coach Amenities Strip */}
         <section className="amenities-band" aria-label="Luxury Coach Features">
-          <div className="container amenities-inner">
+          <div className="container amenities-inner" data-reveal>
             <div>
               <span className="eyebrow" style={{ marginBottom: '0.25rem' }}>Signature Fleet Comfort</span>
               <h2 className="amenities-heading">Built for Long-Distance Comfort &amp; Safety</h2>
@@ -271,19 +300,24 @@ export default function App() {
         {/* Services Section */}
         <section id="services" className="section section-alt">
           <div className="container">
-            <div className="section-header">
+            <div className="section-header" data-reveal>
               <span className="eyebrow">Our Services</span>
               <h2 className="section-title">Bus Rentals, Ticketing &amp; Complete Travel Planning</h2>
               <p className="section-desc">
-                Every booking is handled personally by our experienced desk — call or WhatsApp for instant availability and transparent quotes.
+                Every booking is handled personally by our experienced desk — tap an icon below to call or WhatsApp directly.
               </p>
             </div>
 
             <div className="cards-grid">
-              {SERVICES.map((svc) => {
+              {SERVICES.map((svc, idx) => {
                 const Icon = svc.icon;
                 return (
-                  <article className="card card-service" key={svc.title}>
+                  <article
+                    className="card card-service"
+                    key={svc.title}
+                    data-reveal
+                    style={{ transitionDelay: `${(idx % 4) * 60}ms` }}
+                  >
                     <div>
                       <div className="card-icon" aria-hidden="true">
                         <Icon />
@@ -292,18 +326,23 @@ export default function App() {
                       <p className="card-text">{svc.desc}</p>
                     </div>
                     <div className="card-actions">
-                      <a href={`tel:${svc.phone}`} className="btn btn-outline btn-sm">
-                        <PhoneIcon size={16} />
-                        <span>Call</span>
+                      <a
+                        href={`tel:${svc.phone}`}
+                        className="icon-glass-btn"
+                        aria-label={`Call about ${svc.title}`}
+                        title="Call Us"
+                      >
+                        <PhoneIcon size={20} />
                       </a>
                       <a
                         href={SITE_CONFIG.buildWhatsAppUrl(svc.waReason)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="btn btn-primary btn-sm"
+                        className="icon-glass-btn"
+                        aria-label={`WhatsApp about ${svc.title}`}
+                        title="WhatsApp Enquiry"
                       >
-                        <WhatsAppIcon size={16} />
-                        <span>WhatsApp</span>
+                        <WhatsAppIcon size={20} />
                       </a>
                     </div>
                   </article>
@@ -316,7 +355,7 @@ export default function App() {
         {/* Tour Packages Section */}
         <section id="packages" className="section">
           <div className="container">
-            <div className="section-header">
+            <div className="section-header" data-reveal>
               <span className="eyebrow">Tour Packages</span>
               <h2 className="section-title">Upcoming Group Tours &amp; Popular Yatras</h2>
               <p className="section-desc">
@@ -325,7 +364,7 @@ export default function App() {
             </div>
 
             <div className="featured-tours-grid">
-              <article className="card card-featured-visual">
+              <article className="card card-featured-visual" data-reveal>
                 <div className="card-media">
                   <img
                     src="assets/images/hero-ujjain.jpg"
@@ -344,24 +383,29 @@ export default function App() {
                     </p>
                   </div>
                   <div className="card-actions">
-                    <a href={`tel:${phonePrimary}`} className="btn btn-yellow btn-sm">
-                      <PhoneIcon size={16} />
-                      <span>Call Now</span>
+                    <a
+                      href={`tel:${phonePrimary}`}
+                      className="icon-glass-btn"
+                      aria-label="Call about Ujjain & Omkareshwar Yatra"
+                      title="Call Now"
+                    >
+                      <PhoneIcon size={20} />
                     </a>
                     <a
                       href={SITE_CONFIG.buildWhatsAppUrl('Ujjain & Omkareshwar Yatra (Mid/Late December 2026)')}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn btn-primary btn-sm"
+                      className="icon-glass-btn"
+                      aria-label="WhatsApp about Ujjain & Omkareshwar Yatra"
+                      title="WhatsApp Enquiry"
                     >
-                      <WhatsAppIcon size={16} />
-                      <span>WhatsApp</span>
+                      <WhatsAppIcon size={20} />
                     </a>
                   </div>
                 </div>
               </article>
 
-              <article className="card card-featured-visual">
+              <article className="card card-featured-visual" data-reveal style={{ transitionDelay: '100ms' }}>
                 <div className="card-media">
                   <img
                     src="assets/images/hero-nepal.jpg"
@@ -380,18 +424,23 @@ export default function App() {
                     </p>
                   </div>
                   <div className="card-actions">
-                    <a href={`tel:${phonePrimary}`} className="btn btn-yellow btn-sm">
-                      <PhoneIcon size={16} />
-                      <span>Call Now</span>
+                    <a
+                      href={`tel:${phonePrimary}`}
+                      className="icon-glass-btn"
+                      aria-label="Call about Nepal Yatra"
+                      title="Call Now"
+                    >
+                      <PhoneIcon size={20} />
                     </a>
                     <a
                       href={SITE_CONFIG.buildWhatsAppUrl('Nepal Trip (February 2027)')}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn btn-primary btn-sm"
+                      className="icon-glass-btn"
+                      aria-label="WhatsApp about Nepal Yatra"
+                      title="WhatsApp Enquiry"
                     >
-                      <WhatsAppIcon size={16} />
-                      <span>WhatsApp</span>
+                      <WhatsAppIcon size={20} />
                     </a>
                   </div>
                 </div>
@@ -399,8 +448,13 @@ export default function App() {
             </div>
 
             <div className="cards-grid">
-              {CORE_PACKAGES.map((pkg) => (
-                <article className="card" key={pkg.title}>
+              {CORE_PACKAGES.map((pkg, idx) => (
+                <article
+                  className="card card-service"
+                  key={pkg.title}
+                  data-reveal
+                  style={{ transitionDelay: `${(idx % 4) * 60}ms` }}
+                >
                   <div>
                     <span className="pkg-region">{pkg.region}</span>
                     <h3 className="card-title">{pkg.title}</h3>
@@ -408,13 +462,22 @@ export default function App() {
                   </div>
                   <div className="card-actions">
                     <a
+                      href={`tel:${phonePrimary}`}
+                      className="icon-glass-btn"
+                      aria-label={`Call about ${pkg.title}`}
+                      title="Call Us"
+                    >
+                      <PhoneIcon size={20} />
+                    </a>
+                    <a
                       href={SITE_CONFIG.buildWhatsAppUrl(pkg.waReason)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn btn-outline btn-sm"
+                      className="icon-glass-btn"
+                      aria-label={`WhatsApp about ${pkg.title}`}
+                      title="WhatsApp Enquiry"
                     >
-                      <WhatsAppIcon size={16} />
-                      <span>Enquire on WhatsApp</span>
+                      <WhatsAppIcon size={20} />
                     </a>
                   </div>
                 </article>
@@ -426,7 +489,7 @@ export default function App() {
         {/* Contact & Enquiry Section */}
         <section id="contact" className="section section-alt">
           <div className="container">
-            <div className="section-header">
+            <div className="section-header" data-reveal>
               <span className="eyebrow">Contact &amp; Enquiry</span>
               <h2 className="section-title">Connect With Our Travel Desk</h2>
               <p className="section-desc">
@@ -434,27 +497,27 @@ export default function App() {
               </p>
             </div>
 
-            <div className="contact-grid">
+            <div className="contact-grid" data-reveal>
               <div className="contact-card">
                 <h3 className="card-title">Direct Contact Channels</h3>
                 <p className="card-text" style={{ marginBottom: 'var(--space-3)' }}>
                   Instant phone, email, and WhatsApp support for bookings &amp; custom quotes.
                 </p>
                 <div className="icon-btn-group">
-                  <a href={`tel:${phonePrimary}`} className="icon-btn" aria-label="Call Primary Desk" title="Call Primary Desk">
+                  <a href={`tel:${phonePrimary}`} className="icon-glass-btn" aria-label="Call Primary Desk" title="Call Primary Desk">
                     <PhoneIcon size={22} />
                   </a>
-                  <a href={`tel:${phoneSecondary}`} className="icon-btn" aria-label="Call Alternate Desk" title="Call Alternate Desk">
+                  <a href={`tel:${phoneSecondary}`} className="icon-glass-btn" aria-label="Call Alternate Desk" title="Call Alternate Desk">
                     <PhoneIcon size={22} />
                   </a>
-                  <a href={`mailto:${email}`} className="icon-btn" aria-label="Email Travel Desk" title="Send Email">
+                  <a href={`mailto:${email}`} className="icon-glass-btn" aria-label="Email Travel Desk" title="Send Email">
                     <MailIcon size={22} />
                   </a>
                   <a
                     href={SITE_CONFIG.buildWhatsAppUrl('bus rental and tour packages')}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="icon-btn"
+                    className="icon-glass-btn"
                     aria-label="Chat on WhatsApp"
                     title="Chat on WhatsApp"
                   >
@@ -530,27 +593,28 @@ export default function App() {
         <a href="#packages">View Details &rarr;</a>
       </div>
 
-      {/* Floating Message-Type Button: View Travel Partner / Bus */}
+      {/* Floating Message-Bubble Bus Icon Button (Icon Only) */}
       <button
         type="button"
-        className="bus-tour-fab"
+        className="bus-bubble-btn bus-tour-fab"
         onClick={() => setBusModalOpen(true)}
         aria-haspopup="dialog"
+        aria-label="View Travel Partner / Bus"
+        title="View Travel Partner / Bus"
       >
         <FaBus aria-hidden="true" />
-        <span>View Travel Partner / Bus</span>
       </button>
 
-      {/* Site-Wide Floating WhatsApp Button */}
+      {/* Site-Wide Floating WhatsApp Message-Bubble Icon Button */}
       <a
         href={SITE_CONFIG.buildWhatsAppUrl('bus rental and tour packages')}
         target="_blank"
         rel="noopener noreferrer"
         className="whatsapp-float"
         aria-label="Chat on WhatsApp"
+        title="Chat on WhatsApp"
       >
-        <WhatsAppIcon size={22} />
-        <span>WhatsApp</span>
+        <WhatsAppIcon size={26} />
       </a>
 
       <ScrollWorldModal isOpen={busModalOpen} onClose={() => setBusModalOpen(false)} />

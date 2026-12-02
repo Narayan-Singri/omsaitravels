@@ -154,6 +154,79 @@ p {
   border-color: var(--color-yellow);
 }
 
+/* Translucent Whitish Glass Icon-Only Action Buttons */
+.icon-glass-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  box-shadow: 0 4px 16px rgba(20, 24, 28, 0.12);
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-out),
+              background-color var(--dur-fast) var(--ease-out),
+              box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.icon-glass-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 8px 22px rgba(20, 24, 28, 0.18);
+  text-decoration: none;
+}
+
+/* Message-Bubble Bus Tour Icon Button (Header + Floating) */
+.bus-bubble-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 16px 16px 16px 4px;
+  border: 1.5px solid rgba(91, 45, 145, 0.35);
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  color: var(--color-purple);
+  font-size: 1.2rem;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(20, 24, 28, 0.12);
+  transition: transform var(--dur-fast) var(--ease-out),
+              background-color var(--dur-fast) var(--ease-out),
+              border-color var(--dur-fast) var(--ease-out);
+}
+
+.bus-bubble-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.96);
+  border-color: var(--color-purple);
+}
+
+/* Scroll Reveal Animations */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 550ms var(--ease-out), transform 550ms var(--ease-out);
+}
+
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 /* Badges & Eyebrows */
 .eyebrow {
   display: inline-block;
@@ -854,25 +927,16 @@ p {
   left: 1.25rem;
   bottom: 4.25rem;
   z-index: 50;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  min-height: 48px;
-  padding: 0.65rem 1.15rem;
-  border-radius: var(--radius-lg);
-  background-color: var(--color-purple);
-  color: var(--color-surface);
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: var(--text-sm);
+  width: 54px;
+  height: 54px;
+  border-radius: 20px 20px 20px 4px;
+  border: 2px solid rgba(91, 45, 145, 0.45);
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  color: var(--color-purple);
+  font-size: 1.4rem;
   box-shadow: var(--shadow-lg);
-  border: 2px solid var(--color-yellow);
-  cursor: pointer;
-}
-
-.bus-tour-fab:hover {
-  transform: translateY(-2px);
-  background-color: var(--color-ink);
 }
 
 .whatsapp-float {
@@ -882,18 +946,16 @@ p {
   z-index: 50;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  min-height: 48px;
-  padding: 0.65rem 1.1rem;
-  border-radius: var(--radius-lg);
-  background-color: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(12px);
-  color: var(--color-ink);
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: var(--text-sm);
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 20px 20px 4px 20px;
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
   box-shadow: var(--shadow-lg);
-  border: 2px solid #22C55E;
+  border: 2px solid rgba(34, 197, 94, 0.55);
+  transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
 }
 
 .whatsapp-float:hover {

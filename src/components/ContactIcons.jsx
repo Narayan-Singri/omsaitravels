@@ -81,3 +81,4 @@ export function PhoneIcon({ size = 22 }) {
     </svg>
   );
 }
+
