@@ -10,6 +10,10 @@ desktop.ini
 *.swo
 *~
 
+# Node / Vite
+node_modules/
+dist/
+
 # Local-only / temp
 *.log
 tmp/

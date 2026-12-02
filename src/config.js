@@ -1,9 +1,4 @@
-/* ==========================================================================
-   Site Configuration — Shree Om Sai Tours & Travels
-   Client-editable constants for contact info & time-aware promo popups.
-   ========================================================================== */
-
-window.SITE_CONFIG = {
+export const SITE_CONFIG = {
   contact: {
     phonePrimary: '9892540251',
     phoneSecondary: '9167083282',
@@ -11,14 +6,12 @@ window.SITE_CONFIG = {
     email: 'omsaitravels.laxman@gmail.com'
   },
 
-  buildWhatsAppUrl: function (reason) {
-    var num = this.contact.whatsappNumber || '919167083282';
-    var cleanReason = reason || 'bus rental and tour packages';
-    var text = 'Hii Omsai Travels, Laxman I want to inquiry about ' + cleanReason;
-    return 'https://wa.me/' + num + '?text=' + encodeURIComponent(text);
+  buildWhatsAppUrl(reason = 'bus rental and tour packages') {
+    const num = this.contact.whatsappNumber || '919167083282';
+    const text = `Hii Omsai Travels, Laxman I want to inquiry about ${reason}`;
+    return `https://wa.me/${num}?text=${encodeURIComponent(text)}`;
   },
 
-  /* Promo Popups (show one at a time; nearer date prioritized) */
   promoPopups: [
     {
       id: 'ujjain-omkareshwar-dec-2026',

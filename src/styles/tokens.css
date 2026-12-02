@@ -1,11 +1,5 @@
-/* ==========================================================================
-   Design Tokens — Shree Om Sai Tours & Travels
-   Derived from fleet livery (PROMPT.md §6). Do not hardcode brand colors
-   outside this file.
-   ========================================================================== */
-
 :root {
-  /* Brand & Surface Colors */
+  /* Brand & Surface Colors (PROMPT.md §6) */
   --color-bg:           #FAFAF8;
   --color-surface:      #FFFFFF;
   --color-surface-alt:  #F3F1EC;
@@ -51,12 +45,11 @@
   --space-6:  2rem;
   --space-8:  3rem;
   --space-10: 4rem;
-  --space-12: 5rem;
 
   --container-max: 1280px;
   --container-pad: clamp(1rem, 4vw, 2.5rem);
 
-  /* Architectural Radii (8–12px, never pill-shaped buttons) */
+  /* Architectural Radii */
   --radius-sm: 6px;
   --radius-md: 8px;
   --radius-lg: 12px;
@@ -70,5 +63,4 @@
   /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --dur-fast: 150ms;
-  --dur-base: 250ms;
 }
