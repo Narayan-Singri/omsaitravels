@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { FaTimes, FaWhatsapp } from 'react-icons/fa';
+import { FaTimes } from 'react-icons/fa';
+import { WhatsAppIcon } from './ContactIcons';
 import { SITE_CONFIG } from '../config';
 
 const CHAPTERS = [
@@ -221,7 +222,7 @@ export default function ScrollWorldModal({ isOpen, onClose }) {
             rel="noopener noreferrer"
             className="btn btn-yellow btn-sm"
           >
-            <FaWhatsapp aria-hidden="true" />
+            <WhatsAppIcon size={18} />
             <span>Enquire on WhatsApp</span>
           </a>
         </div>

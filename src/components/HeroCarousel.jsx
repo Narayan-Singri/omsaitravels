@@ -1,11 +1,6 @@
 import { useEffect, useState } from 'react';
-import {
-  FaChevronLeft,
-  FaChevronRight,
-  FaEnvelope,
-  FaPhoneAlt,
-  FaWhatsapp
-} from 'react-icons/fa';
+import { FaChevronLeft, FaChevronRight } from 'react-icons/fa';
+import { MailIcon, PhoneIcon, WhatsAppIcon } from './ContactIcons';
 import { SITE_CONFIG } from '../config';
 
 const SLIDES = [
@@ -108,7 +103,7 @@ export default function HeroCarousel() {
                       className="btn btn-yellow"
                       tabIndex={active ? 0 : -1}
                     >
-                      <FaPhoneAlt aria-hidden="true" />
+                      <PhoneIcon size={20} />
                       <span>Call Now</span>
                     </a>
                     <a
@@ -118,7 +113,7 @@ export default function HeroCarousel() {
                       className="btn btn-primary"
                       tabIndex={active ? 0 : -1}
                     >
-                      <FaWhatsapp aria-hidden="true" />
+                      <WhatsAppIcon size={20} />
                       <span>WhatsApp Enquiry</span>
                     </a>
                     {slide.showEmail && (
@@ -127,7 +122,7 @@ export default function HeroCarousel() {
                         className="btn btn-light-outline"
                         tabIndex={active ? 0 : -1}
                       >
-                        <FaEnvelope aria-hidden="true" />
+                        <MailIcon size={20} />
                         <span>Email Desk</span>
                       </a>
                     )}

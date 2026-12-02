@@ -4,16 +4,14 @@ import {
   FaBus,
   FaCar,
   FaCheck,
-  FaEnvelope,
   FaMapMarkedAlt,
-  FaPhoneAlt,
   FaPlane,
   FaSuitcaseRolling,
   FaTicketAlt,
   FaTimes,
-  FaTrain,
-  FaWhatsapp
+  FaTrain
 } from 'react-icons/fa';
+import { MailIcon, PhoneIcon, WhatsAppIcon } from './components/ContactIcons';
 import { SITE_CONFIG } from './config';
 import EnquiryForm from './components/EnquiryForm';
 import HeroCarousel from './components/HeroCarousel';
@@ -149,32 +147,7 @@ export default function App() {
 
   return (
     <>
-      {/* Top Utility Bar */}
-      <div className="top-bar">
-        <div className="container top-bar-inner">
-          <span>25+ Years of Trusted Service · Maharashtra &amp; Pan-India</span>
-          <div className="icon-btn-group" aria-label="Quick Contact">
-            <a href={`tel:${phonePrimary}`} className="icon-btn icon-btn-dark" aria-label="Call Us" title="Call Us">
-              <FaPhoneAlt aria-hidden="true" />
-            </a>
-            <a href={`mailto:${email}`} className="icon-btn icon-btn-dark" aria-label="Email Us" title="Email Us">
-              <FaEnvelope aria-hidden="true" />
-            </a>
-            <a
-              href={SITE_CONFIG.buildWhatsAppUrl('bus rental and tour packages')}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="icon-btn icon-btn-dark"
-              aria-label="WhatsApp Enquiry"
-              title="WhatsApp Us"
-            >
-              <FaWhatsapp aria-hidden="true" />
-            </a>
-          </div>
-        </div>
-      </div>
-
-      {/* Sticky Header */}
+      {/* Single Liquid-Glass Sticky Header */}
       <header className="site-header">
         <div className="container header-inner">
           <a href="#top" className="brand-logo" aria-label="Shree Om Sai Tours and Travels Home">
@@ -191,21 +164,21 @@ export default function App() {
               <li><a href="#contact">Contact</a></li>
             </ul>
             <div className="icon-btn-group">
-              <a href={`tel:${phonePrimary}`} className="icon-btn icon-btn-call" aria-label="Call Us" title="Call Us">
-                <FaPhoneAlt aria-hidden="true" />
+              <a href={`tel:${phonePrimary}`} className="icon-btn" aria-label="Call Us" title="Call Us">
+                <PhoneIcon size={22} />
               </a>
               <a href={`mailto:${email}`} className="icon-btn" aria-label="Email Us" title="Email Us">
-                <FaEnvelope aria-hidden="true" />
+                <MailIcon size={22} />
               </a>
               <a
                 href={SITE_CONFIG.buildWhatsAppUrl('bus rental and tour packages')}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="icon-btn icon-btn-wa"
+                className="icon-btn"
                 aria-label="WhatsApp Enquiry"
                 title="WhatsApp Us"
               >
-                <FaWhatsapp aria-hidden="true" />
+                <WhatsAppIcon size={22} />
               </a>
             </div>
           </nav>
@@ -230,21 +203,21 @@ export default function App() {
               <li><a href="#contact" onClick={() => setMobileNavOpen(false)}>Contact &amp; Enquiry</a></li>
             </ul>
             <div className="icon-btn-group">
-              <a href={`tel:${phonePrimary}`} className="icon-btn icon-btn-call" aria-label="Call Us" title="Call Us">
-                <FaPhoneAlt aria-hidden="true" />
+              <a href={`tel:${phonePrimary}`} className="icon-btn" aria-label="Call Us" title="Call Us">
+                <PhoneIcon size={22} />
               </a>
               <a href={`mailto:${email}`} className="icon-btn" aria-label="Email Us" title="Email Us">
-                <FaEnvelope aria-hidden="true" />
+                <MailIcon size={22} />
               </a>
               <a
                 href={SITE_CONFIG.buildWhatsAppUrl('bus rental and tour packages')}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="icon-btn icon-btn-wa"
+                className="icon-btn"
                 aria-label="WhatsApp Enquiry"
                 title="WhatsApp Us"
               >
-                <FaWhatsapp aria-hidden="true" />
+                <WhatsAppIcon size={22} />
               </a>
             </div>
           </nav>
@@ -320,7 +293,7 @@ export default function App() {
                     </div>
                     <div className="card-actions">
                       <a href={`tel:${svc.phone}`} className="btn btn-outline btn-sm">
-                        <FaPhoneAlt aria-hidden="true" />
+                        <PhoneIcon size={16} />
                         <span>Call</span>
                       </a>
                       <a
@@ -329,7 +302,7 @@ export default function App() {
                         rel="noopener noreferrer"
                         className="btn btn-primary btn-sm"
                       >
-                        <FaWhatsapp aria-hidden="true" />
+                        <WhatsAppIcon size={16} />
                         <span>WhatsApp</span>
                       </a>
                     </div>
@@ -372,7 +345,7 @@ export default function App() {
                   </div>
                   <div className="card-actions">
                     <a href={`tel:${phonePrimary}`} className="btn btn-yellow btn-sm">
-                      <FaPhoneAlt aria-hidden="true" />
+                      <PhoneIcon size={16} />
                       <span>Call Now</span>
                     </a>
                     <a
@@ -381,7 +354,7 @@ export default function App() {
                       rel="noopener noreferrer"
                       className="btn btn-primary btn-sm"
                     >
-                      <FaWhatsapp aria-hidden="true" />
+                      <WhatsAppIcon size={16} />
                       <span>WhatsApp</span>
                     </a>
                   </div>
@@ -408,7 +381,7 @@ export default function App() {
                   </div>
                   <div className="card-actions">
                     <a href={`tel:${phonePrimary}`} className="btn btn-yellow btn-sm">
-                      <FaPhoneAlt aria-hidden="true" />
+                      <PhoneIcon size={16} />
                       <span>Call Now</span>
                     </a>
                     <a
@@ -417,7 +390,7 @@ export default function App() {
                       rel="noopener noreferrer"
                       className="btn btn-primary btn-sm"
                     >
-                      <FaWhatsapp aria-hidden="true" />
+                      <WhatsAppIcon size={16} />
                       <span>WhatsApp</span>
                     </a>
                   </div>
@@ -440,7 +413,7 @@ export default function App() {
                       rel="noopener noreferrer"
                       className="btn btn-outline btn-sm"
                     >
-                      <FaWhatsapp aria-hidden="true" />
+                      <WhatsAppIcon size={16} />
                       <span>Enquire on WhatsApp</span>
                     </a>
                   </div>
@@ -468,24 +441,24 @@ export default function App() {
                   Instant phone, email, and WhatsApp support for bookings &amp; custom quotes.
                 </p>
                 <div className="icon-btn-group">
-                  <a href={`tel:${phonePrimary}`} className="icon-btn icon-btn-call" aria-label="Call Primary Desk" title="Call Primary Desk">
-                    <FaPhoneAlt aria-hidden="true" />
+                  <a href={`tel:${phonePrimary}`} className="icon-btn" aria-label="Call Primary Desk" title="Call Primary Desk">
+                    <PhoneIcon size={22} />
                   </a>
-                  <a href={`tel:${phoneSecondary}`} className="icon-btn icon-btn-call" aria-label="Call Alternate Desk" title="Call Alternate Desk">
-                    <FaPhoneAlt aria-hidden="true" />
+                  <a href={`tel:${phoneSecondary}`} className="icon-btn" aria-label="Call Alternate Desk" title="Call Alternate Desk">
+                    <PhoneIcon size={22} />
                   </a>
                   <a href={`mailto:${email}`} className="icon-btn" aria-label="Email Travel Desk" title="Send Email">
-                    <FaEnvelope aria-hidden="true" />
+                    <MailIcon size={22} />
                   </a>
                   <a
                     href={SITE_CONFIG.buildWhatsAppUrl('bus rental and tour packages')}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="icon-btn icon-btn-wa"
+                    className="icon-btn"
                     aria-label="Chat on WhatsApp"
                     title="Chat on WhatsApp"
                   >
-                    <FaWhatsapp aria-hidden="true" />
+                    <WhatsAppIcon size={22} />
                   </a>
                 </div>
               </div>
@@ -524,10 +497,10 @@ export default function App() {
               </h4>
               <div className="icon-btn-group">
                 <a href={`tel:${phonePrimary}`} className="icon-btn icon-btn-dark" aria-label="Call Us" title="Call Us">
-                  <FaPhoneAlt aria-hidden="true" />
+                  <PhoneIcon size={20} />
                 </a>
                 <a href={`mailto:${email}`} className="icon-btn icon-btn-dark" aria-label="Email Us" title="Email Us">
-                  <FaEnvelope aria-hidden="true" />
+                  <MailIcon size={20} />
                 </a>
                 <a
                   href={SITE_CONFIG.buildWhatsAppUrl('bus rental and tour packages')}
@@ -537,7 +510,7 @@ export default function App() {
                   aria-label="WhatsApp Us"
                   title="WhatsApp Us"
                 >
-                  <FaWhatsapp aria-hidden="true" />
+                  <WhatsAppIcon size={20} />
                 </a>
               </div>
             </div>
@@ -576,7 +549,7 @@ export default function App() {
         className="whatsapp-float"
         aria-label="Chat on WhatsApp"
       >
-        <FaWhatsapp aria-hidden="true" />
+        <WhatsAppIcon size={22} />
         <span>WhatsApp</span>
       </a>
 

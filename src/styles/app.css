@@ -128,53 +128,30 @@ p {
   width: 44px;
   height: 44px;
   border-radius: var(--radius-md);
-  border: 1px solid var(--color-border);
-  background-color: var(--color-surface);
-  color: var(--color-ink);
-  font-size: 1.15rem;
+  border: 1px solid rgba(20, 24, 28, 0.1);
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
   transition: background-color var(--dur-fast) var(--ease-out),
               border-color var(--dur-fast) var(--ease-out),
-              transform var(--dur-fast) var(--ease-out);
+              transform var(--dur-fast) var(--ease-out),
+              box-shadow var(--dur-fast) var(--ease-out);
 }
 
 .icon-btn:hover {
   text-decoration: none;
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  background-color: var(--color-surface);
   border-color: var(--color-teal);
-  color: var(--color-teal);
-}
-
-.icon-btn-call {
-  background-color: var(--color-yellow);
-  border-color: var(--color-yellow);
-  color: var(--color-ink);
-}
-.icon-btn-call:hover {
-  background-color: var(--color-yellow-dark);
-  border-color: var(--color-yellow-dark);
-  color: var(--color-ink);
-}
-
-.icon-btn-wa {
-  background-color: var(--color-teal);
-  border-color: var(--color-teal);
-  color: var(--color-surface);
-}
-.icon-btn-wa:hover {
-  background-color: var(--color-teal-dark);
-  border-color: var(--color-teal-dark);
-  color: var(--color-surface);
+  box-shadow: var(--shadow-sm);
 }
 
 .icon-btn-dark {
-  background-color: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.22);
-  color: var(--color-surface);
+  background-color: rgba(255, 255, 255, 0.94);
+  border-color: rgba(255, 255, 255, 0.3);
 }
 .icon-btn-dark:hover {
-  background-color: var(--color-teal);
-  border-color: var(--color-teal);
-  color: var(--color-surface);
+  background-color: var(--color-surface);
+  border-color: var(--color-yellow);
 }
 
 /* Badges & Eyebrows */
@@ -215,29 +192,20 @@ p {
   color: var(--color-surface);
 }
 
-/* Top Utility Bar & Sticky Header */
-.top-bar {
-  background-color: var(--color-ink);
-  color: var(--color-surface);
-  font-size: var(--text-xs);
-  padding-block: 0.45rem;
-}
-
-.top-bar-inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-}
-
+/* Single Liquid-Glass Sticky Header */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 40;
-  background-color: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--color-border);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.68) 0%,
+    rgba(255, 255, 255, 0.48) 100%
+  );
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 8px 32px rgba(20, 24, 28, 0.08);
 }
 
 .header-inner {
@@ -918,17 +886,19 @@ p {
   min-height: 48px;
   padding: 0.65rem 1.1rem;
   border-radius: var(--radius-lg);
-  background-color: var(--color-teal);
-  color: var(--color-surface);
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  color: var(--color-ink);
   font-family: var(--font-display);
   font-weight: 700;
   font-size: var(--text-sm);
   box-shadow: var(--shadow-lg);
-  border: 2px solid var(--color-surface);
+  border: 2px solid #22C55E;
 }
 
 .whatsapp-float:hover {
-  background-color: var(--color-teal-dark);
+  background-color: var(--color-surface);
+  transform: translateY(-2px);
   text-decoration: none;
 }
 

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { FaPhoneAlt, FaTimes, FaWhatsapp } from 'react-icons/fa';
+import { FaTimes } from 'react-icons/fa';
+import { PhoneIcon, WhatsAppIcon } from './ContactIcons';
 import { SITE_CONFIG } from '../config';
 
 export default function PromoModal() {
@@ -103,7 +104,7 @@ export default function PromoModal() {
         </p>
         <div className="promo-actions">
           <a href={`tel:${SITE_CONFIG.contact.phonePrimary}`} className="btn btn-yellow">
-            <FaPhoneAlt aria-hidden="true" />
+            <PhoneIcon size={20} />
             <span>Call Now</span>
           </a>
           <a
@@ -112,7 +113,7 @@ export default function PromoModal() {
             rel="noopener noreferrer"
             className="btn btn-primary"
           >
-            <FaWhatsapp aria-hidden="true" />
+            <WhatsAppIcon size={20} />
             <span>WhatsApp Now</span>
           </a>
         </div>

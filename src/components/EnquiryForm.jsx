@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FaWhatsapp } from 'react-icons/fa';
+import { WhatsAppIcon } from './ContactIcons';
 import { SITE_CONFIG } from '../config';
 
 export default function EnquiryForm() {
@@ -122,7 +122,7 @@ export default function EnquiryForm() {
             rel="noopener noreferrer"
             className="btn btn-primary btn-sm"
           >
-            <FaWhatsapp aria-hidden="true" />
+            <WhatsAppIcon size={18} />
             <span>Send This Enquiry on WhatsApp Now</span>
           </a>
         </div>

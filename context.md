@@ -1,16 +1,13 @@
 # context.md — Shree Om Sai Tours & Travels Website
 
-Last updated: 2026-12-02 by Manager Node (Hero Carousel Redesign)
+Last updated: 2026-12-02 by Manager Node (Liquid-Glass Single Header & Custom Contact Icons)
 
 ## Project Summary
-Marketing and enquiry website for **Shree Om Sai Tours & Travels** (25+ years in business, 1,000,000+ happy customers, Maharashtra-based bus-rental, ticketing, and tour-packages operator). Built with **React + Vite + `react-icons`** (no backend/checkout — all booking CTAs resolve to Call or WhatsApp). Current status: **DONE — Redesigned with 3-slide rotating Hero Banner Carousel, custom travel/landmark/destination imagery, and polished cards.**
+Marketing and enquiry website for **Shree Om Sai Tours & Travels** (25+ years in business, 1,000,000+ happy customers, Maharashtra-based bus-rental, ticketing, and tour-packages operator). Built with **React + Vite + `react-icons`** (no backend/checkout — all booking CTAs resolve to Call or WhatsApp). Current status: **DONE — Single translucent liquid-glass header and custom green WhatsApp / red Mail / blue Phone icons applied.**
 
 ## Current State
-- `src/components/HeroCarousel.jsx` implements the 3-slide auto-rotating banner (5.5s interval, pause on hover/focus, `prefers-reduced-motion` support, side Prev/Next arrows, indicator dots):
-  1. Travel & Our Motto (`public/assets/images/hero-india-abstract.jpg` — abstract Taj Mahal, Qutub Minar, beaches, mountains, bus & car)
-  2. Nepal Yatra Special (`public/assets/images/hero-nepal.jpg` — Feb 2027)
-  3. Ujjain & Omkareshwar Yatra (`public/assets/images/hero-ujjain.jpg` — Mid/Late Dec 2026)
-- `ScrollWorldModal` (`assets/bus_tour.mp4`), `PromoModal`, `EnquiryForm`, clickable `react-icons` contact buttons, and context-aware WhatsApp links remain intact.
+- Removed the secondary `.top-bar` so there is **only one header** (`.site-header`) with a translucent liquid-glass effect (`backdrop-filter: blur(22px) saturate(180%)`).
+- Added `src/components/ContactIcons.jsx` (`WhatsAppIcon`, `MailIcon`, `PhoneIcon`) matching the client's exact outline/wave icon styles and wired them across the header, hero carousel, services, tour packages, contact section, footer, promo modal, and floating WhatsApp button.
 - `npm run build` succeeds cleanly; Vite dev server running at `http://localhost:5173/`.
 
 ## Design Guidelines
@@ -36,4 +33,5 @@ Marketing and enquiry website for **Shree Om Sai Tours & Travels** (25+ years in
 - 2026-12-02 — Frontend Coder Node — Implemented initial static site (build-ready gate passed) — commit 557f8b7, tags `build-ready`, `shippable`, `DONE`.
 - 2026-12-02 — Frontend Coder & Scroll-World Sub-Node — Removed collage, added fullscreen Scroll-World video modal, clickable contact icons, and dynamic WhatsApp reasons — commit 91f8930.
 - 2026-12-02 — Manager & Frontend Coder Node — Migrated to React + Vite + `react-icons`, fixed Scroll-World loading overlay — commit d0976f2.
-- 2026-12-02 — Frontend Designer & Coder Node — Redesigned with 3-slide rotating Hero Carousel (India motto abstract, Nepal Trip, Ujjain Trip), visual upcoming tour cards, and refined layout.
+- 2026-12-02 — Frontend Designer & Coder Node — Redesigned with 3-slide rotating Hero Carousel (India motto abstract, Nepal Trip, Ujjain Trip), visual upcoming tour cards, and refined layout — commit 8f03ac2.
+- 2026-12-02 — Frontend Coder Node — Removed duplicate top bar for single liquid-glass header and added custom WhatsApp/Mail/Phone icons (`src/components/ContactIcons.jsx`).
