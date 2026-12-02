@@ -1,220 +1,206 @@
 /* ==========================================================================
-   Scroll-World Bus Viewer Sub-Node — Shree Om Sai Tours & Travels
-   Pinned-scroll slideshow with crossfade + Ken-Burns across 10 bus frames,
-   interior feature callouts, and reduced-motion / touch / keyboard fallback.
+   Scroll-World Full-Screen Bus Tour Viewer — Shree Om Sai Tours & Travels
+   Triggered ONLY by clicking the floating "View Travel Partner / Bus" button.
+   Scrubs assets/bus_tour.mp4 via scroll position using seek-coalescing,
+   Blob preloading (with direct-src fallback for file://), and iOS priming.
    ========================================================================== */
 
 (function () {
   'use strict';
 
-  var FRAMES = [
+  var CHAPTERS = [
     {
-      label: '01 · Front-3/4 Hero',
-      title: 'Signature Fleet Exterior',
-      desc: 'Bold Shree Om Sai livery with aerodynamic front fascia and panoramic windshield.',
-      pos: '15% 20%',
-      features: []
+      at: 0.00,
+      eyebrow: '01 / 04 · Exterior Livery',
+      title: 'Signature Shree Om Sai Coach',
+      desc: 'Aerodynamic front fascia, panoramic windshield, and bold fleet livery built for highway comfort.',
+      tags: ['AC Luxury Coach', 'Panoramic Glass']
     },
     {
-      label: '02 · Front Straight',
-      title: 'Commanding Road Presence',
-      desc: 'High-visibility LED headlamps and wide-angle mirrors for safe highway cruising.',
-      pos: '50% 20%',
-      features: []
+      at: 0.28,
+      eyebrow: '02 / 04 · Storage & Safety',
+      title: 'Spacious Luggage Bays & CCTV',
+      desc: 'Full-length luggage compartments, rear access, and 24/7 onboard CCTV security monitoring.',
+      tags: ['Luggage Racks', 'CCTV Security', 'Curtained Windows']
     },
     {
-      label: '03 · Side-3/4 (1)',
-      title: 'Long-Wheelbase Comfort',
-      desc: 'Built for smooth Maharashtra & Pan-India highway journeys.',
-      pos: '85% 20%',
-      features: []
-    },
-    {
-      label: '04 · Side-3/4 (2)',
-      title: 'Tinted Panoramic Windows',
-      desc: 'Heat-reflective glass with full privacy curtains for day & night travel.',
-      pos: '15% 50%',
-      features: ['Curtained Windows', 'Premium Livery']
-    },
-    {
-      label: '05 · Side Profile',
-      title: 'Full-Length Luggage Bays',
-      desc: 'Spacious under-floor and overhead storage for group tours and weddings.',
-      pos: '50% 50%',
-      features: ['Luggage Racks', 'Ladder / Roof Access']
-    },
-    {
-      label: '06 · Rear-3/4 Day',
-      title: 'Reinforced Rear Styling',
-      desc: 'Clean rear profile with high-mount brake lights and easy-access rear ladder.',
-      pos: '85% 50%',
-      features: ['Ladder / Roof Access']
-    },
-    {
-      label: '07 · Rear Night',
-      title: 'Night-Ready Illumination',
-      desc: 'Bright LED tail-lamp cluster for safe overnight intercity travel.',
-      pos: '20% 80%',
-      features: ['CCTV Security Cameras']
-    },
-    {
-      label: '08 · Interior Aisle (1)',
+      at: 0.55,
+      eyebrow: '03 / 04 · Cabin Interior',
       title: 'Push-Back Captain Seats',
-      desc: 'Ergonomic reclining seats with generous legroom and ambient LED cabin lighting.',
-      pos: '50% 80%',
-      features: ['Push-Back Captain Seats', 'Ambient LED Lighting', 'Individual Reading Lights', 'Curtained Windows']
+      desc: 'Ergonomic reclining captain seats with generous legroom and ambient LED cabin lighting.',
+      tags: ['Push-Back Captain Seats', 'Ambient LED', 'Reading Lights']
     },
     {
-      label: '09 · Interior Aisle (2)',
+      at: 0.80,
+      eyebrow: '04 / 04 · Onboard Amenities',
       title: 'Connected & Entertained',
-      desc: 'Overhead & seat-back TVs, onboard Wi-Fi, and per-seat USB charging ports.',
-      pos: '80% 80%',
-      features: ['Seat-Back / Overhead TVs', 'Onboard Wi-Fi', 'Per-Seat USB Charging', 'CCTV Security Cameras']
-    },
-    {
-      label: '10 · Full Fleet View',
-      title: 'Ready for Your Next Journey',
-      desc: 'Weddings, school/college picnics, corporate outings, and Pan-India yatras.',
-      pos: '50% 50%',
-      features: ['25+ Years Experience', 'Pan-India Coverage']
+      desc: 'Overhead & seat-back TVs, onboard Wi-Fi, and per-seat USB charging ports for every passenger.',
+      tags: ['Overhead TVs', 'Onboard Wi-Fi', 'Per-Seat USB Charging']
     }
   ];
 
-  var stageOuter = document.getElementById('sw-stage-outer');
-  var viewport = document.getElementById('sw-viewport');
-  var captionTitle = document.getElementById('sw-caption-title');
-  var captionText = document.getElementById('sw-caption-text');
-  var featuresWrap = document.getElementById('sw-features');
-  var progressBar = document.getElementById('sw-progress-bar');
-  var thumbsWrap = document.getElementById('sw-thumbs');
-  var prevBtn = document.getElementById('sw-prev');
-  var nextBtn = document.getElementById('sw-next');
+  var triggerBtn = document.getElementById('bus-tour-fab');
+  var modal = document.getElementById('sw-modal');
+  var closeBtn = document.getElementById('sw-modal-close');
+  var scroller = document.getElementById('sw-modal-scroller');
+  var video = document.getElementById('sw-modal-video');
+  var progressBar = document.getElementById('sw-modal-progress');
+  var eyebrowEl = document.getElementById('sw-modal-eyebrow');
+  var titleEl = document.getElementById('sw-modal-title');
+  var descEl = document.getElementById('sw-modal-desc');
+  var tagsEl = document.getElementById('sw-modal-tags');
+  var hintEl = document.getElementById('sw-modal-hint');
+  var loadingEl = document.getElementById('sw-modal-loading');
+  var waBtn = document.getElementById('sw-modal-wa');
 
-  if (!stageOuter || !viewport) return;
+  if (!triggerBtn || !modal || !scroller || !video) return;
 
-  var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var currentIndex = 0;
+  var VIDEO_URL = 'assets/bus_tour.mp4';
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var videoLoaded = false;
+  var videoLoading = false;
+  var videoReady = false;
+  var targetTime = 0;
+  var activeChapterIdx = -1;
 
-  // Build frames & thumbnails safely without innerHTML
-  var frameEls = [];
-  var thumbEls = [];
+  // Wire WhatsApp CTA inside the modal
+  if (waBtn && window.SITE_CONFIG && typeof window.SITE_CONFIG.buildWhatsAppUrl === 'function') {
+    waBtn.href = window.SITE_CONFIG.buildWhatsAppUrl('Luxury Bus Booking');
+  }
 
-  FRAMES.forEach(function (frame, idx) {
-    var div = document.createElement('div');
-    div.className = 'sw-frame' + (idx === 0 ? ' is-active' : '');
-    div.setAttribute('role', 'tabpanel');
-    div.setAttribute('aria-label', frame.label);
+  function primeVideo(v) {
+    try {
+      v.muted = true;
+      var p = v.play();
+      if (p && typeof p.then === 'function') {
+        p.then(function () { v.pause(); }).catch(function () {});
+      }
+    } catch (e) {}
+  }
 
-    var img = document.createElement('img');
-    img.src = 'shree-om-sai-bus-collage.jpg';
-    img.alt = 'Shree Om Sai Bus — ' + frame.title;
-    img.width = 1280;
-    img.height = 720;
-    img.style.objectPosition = frame.pos;
-    div.appendChild(img);
-    viewport.appendChild(div);
-    frameEls.push(div);
+  function loadVideo() {
+    if (videoLoaded || videoLoading) return;
+    videoLoading = true;
+    if (loadingEl) loadingEl.hidden = false;
 
-    if (thumbsWrap) {
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'sw-thumb' + (idx === 0 ? ' is-active' : '');
-      btn.textContent = frame.label;
-      btn.addEventListener('click', function () {
-        setActiveFrame(idx);
+    var onReady = function () {
+      videoReady = true;
+      videoLoaded = true;
+      videoLoading = false;
+      if (loadingEl) loadingEl.hidden = true;
+      if (reduceMotion) {
+        video.controls = true;
+      } else {
+        primeVideo(video);
+        syncScrollToVideo();
+      }
+    };
+
+    video.addEventListener('loadedmetadata', onReady, { once: true });
+
+    // Try Blob fetch first (per scroll-world engine for instant seekability),
+    // and fall back to direct src if opened via file:// or fetch fails.
+    fetch(VIDEO_URL)
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.blob();
+      })
+      .then(function (blob) {
+        video.src = URL.createObjectURL(blob);
+      })
+      .catch(function () {
+        video.src = VIDEO_URL;
       });
-      thumbsWrap.appendChild(btn);
-      thumbEls.push(btn);
+  }
+
+  function updateChapter(progress) {
+    var idx = 0;
+    for (var i = 0; i < CHAPTERS.length; i++) {
+      if (progress >= CHAPTERS[i].at) idx = i;
+    }
+    if (idx === activeChapterIdx) return;
+    activeChapterIdx = idx;
+
+    var ch = CHAPTERS[idx];
+    if (eyebrowEl) eyebrowEl.textContent = ch.eyebrow;
+    if (titleEl) titleEl.textContent = ch.title;
+    if (descEl) descEl.textContent = ch.desc;
+
+    if (tagsEl) {
+      while (tagsEl.firstChild) tagsEl.removeChild(tagsEl.firstChild);
+      ch.tags.forEach(function (t) {
+        var li = document.createElement('li');
+        li.textContent = t;
+        tagsEl.appendChild(li);
+      });
+    }
+  }
+
+  // Seek-coalescing: never issue a new currentTime while decoder is seeking
+  video.addEventListener('seeked', function () {
+    if (Math.abs(video.currentTime - targetTime) > 0.04) {
+      video.currentTime = targetTime;
     }
   });
 
-  function setActiveFrame(index) {
-    var clamped = Math.max(0, Math.min(FRAMES.length - 1, index));
-    if (clamped === currentIndex && frameEls[clamped].classList.contains('is-active')) {
-      return;
-    }
-    currentIndex = clamped;
+  function syncScrollToVideo() {
+    var maxScroll = scroller.scrollHeight - scroller.clientHeight;
+    if (maxScroll <= 0) return;
 
-    frameEls.forEach(function (el, i) {
-      el.classList.toggle('is-active', i === currentIndex);
-    });
-    thumbEls.forEach(function (el, i) {
-      el.classList.toggle('is-active', i === currentIndex);
-    });
-
-    var data = FRAMES[currentIndex];
-    if (captionTitle) captionTitle.textContent = data.title;
-    if (captionText) captionText.textContent = data.desc;
+    var progress = Math.max(0, Math.min(1, scroller.scrollTop / maxScroll));
     if (progressBar) {
-      progressBar.style.width = ((currentIndex + 1) / FRAMES.length) * 100 + '%';
+      progressBar.style.width = (progress * 100).toFixed(1) + '%';
+    }
+    if (hintEl) {
+      hintEl.style.opacity = progress > 0.06 ? '0' : '1';
     }
 
-    if (featuresWrap) {
-      while (featuresWrap.firstChild) {
-        featuresWrap.removeChild(featuresWrap.firstChild);
-      }
-      data.features.forEach(function (feat) {
-        var chip = document.createElement('span');
-        chip.className = 'sw-chip';
-        chip.textContent = feat;
-        featuresWrap.appendChild(chip);
-      });
-    }
-  }
+    updateChapter(progress);
 
-  // Enable pinned scroll on desktop when reduced motion is off
-  if (!prefersReducedMotion && window.innerWidth >= 900) {
-    stageOuter.classList.add('is-pinned');
-
-    var ticking = false;
-    window.addEventListener('scroll', function () {
-      if (ticking) return;
-      ticking = true;
-      window.requestAnimationFrame(function () {
-        var rect = stageOuter.getBoundingClientRect();
-        var scrollable = stageOuter.offsetHeight - window.innerHeight;
-        if (scrollable > 0) {
-          var progress = Math.max(0, Math.min(1, -rect.top / scrollable));
-          var targetIdx = Math.min(FRAMES.length - 1, Math.floor(progress * FRAMES.length));
-          setActiveFrame(targetIdx);
-        }
-        ticking = false;
-      });
-    }, { passive: true });
-  }
-
-  // Button & Keyboard navigation
-  if (prevBtn) {
-    prevBtn.addEventListener('click', function () {
-      setActiveFrame(currentIndex > 0 ? currentIndex - 1 : FRAMES.length - 1);
-    });
-  }
-  if (nextBtn) {
-    nextBtn.addEventListener('click', function () {
-      setActiveFrame(currentIndex < FRAMES.length - 1 ? currentIndex + 1 : 0);
-    });
-  }
-
-  // Touch swipe support on viewport
-  var touchStartX = 0;
-  viewport.addEventListener('touchstart', function (e) {
-    if (e.changedTouches && e.changedTouches[0]) {
-      touchStartX = e.changedTouches[0].clientX;
-    }
-  }, { passive: true });
-
-  viewport.addEventListener('touchend', function (e) {
-    if (!e.changedTouches || !e.changedTouches[0]) return;
-    var diff = e.changedTouches[0].clientX - touchStartX;
-    if (Math.abs(diff) > 40) {
-      if (diff < 0) {
-        setActiveFrame(currentIndex < FRAMES.length - 1 ? currentIndex + 1 : 0);
-      } else {
-        setActiveFrame(currentIndex > 0 ? currentIndex - 1 : FRAMES.length - 1);
+    if (!reduceMotion && videoReady && video.duration && !isNaN(video.duration)) {
+      targetTime = progress * video.duration;
+      if (!video.seeking && Math.abs(video.currentTime - targetTime) > 0.03) {
+        try {
+          video.currentTime = targetTime;
+        } catch (e) {}
       }
     }
+  }
+
+  var rafPending = false;
+  scroller.addEventListener('scroll', function () {
+    if (rafPending) return;
+    rafPending = true;
+    window.requestAnimationFrame(function () {
+      syncScrollToVideo();
+      rafPending = false;
+    });
   }, { passive: true });
 
-  // Initialize first frame
-  setActiveFrame(0);
+  function openModal() {
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    scroller.scrollTop = 0;
+    updateChapter(0);
+    loadVideo();
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeModal() {
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    try { video.pause(); } catch (e) {}
+    triggerBtn.focus();
+  }
+
+  triggerBtn.addEventListener('click', openModal);
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+      closeModal();
+    }
+  });
 })();

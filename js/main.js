@@ -1,6 +1,6 @@
 /* ==========================================================================
    Main Application Script — Shree Om Sai Tours & Travels
-   Mobile nav, time-aware promo popups, and enquiry form validation.
+   Mobile nav, dynamic WhatsApp reason links, promo popups, and enquiry form.
    ========================================================================== */
 
 (function () {
@@ -9,8 +9,25 @@
   var config = window.SITE_CONFIG || {};
   var contact = config.contact || {};
 
+  function getWaUrl(reason) {
+    if (typeof config.buildWhatsAppUrl === 'function') {
+      return config.buildWhatsAppUrl(reason);
+    }
+    var num = contact.whatsappNumber || '919167083282';
+    var msg = 'Hii Omsai Travels, Laxman I want to inquiry about ' + (reason || 'bus rental and tour packages');
+    return 'https://wa.me/' + num + '?text=' + encodeURIComponent(msg);
+  }
+
   /* ------------------------------------------------------------------------
-     1. Mobile Navigation Drawer
+     1. Wire Context-Aware WhatsApp Links ([data-wa-reason])
+     ------------------------------------------------------------------------ */
+  document.querySelectorAll('[data-wa-reason]').forEach(function (el) {
+    var reason = el.getAttribute('data-wa-reason');
+    el.setAttribute('href', getWaUrl(reason));
+  });
+
+  /* ------------------------------------------------------------------------
+     2. Mobile Navigation Drawer
      ------------------------------------------------------------------------ */
   var navToggle = document.getElementById('nav-toggle');
   var navMobile = document.getElementById('nav-mobile');
@@ -30,7 +47,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. Time-Aware Promo Popups (one at a time, session-scoped)
+     3. Time-Aware Promo Popups (one at a time, session-scoped)
      ------------------------------------------------------------------------ */
   var modal = document.getElementById('promo-modal');
   var promoBadge = document.getElementById('promo-badge');
@@ -77,8 +94,8 @@
     if (promoCall && contact.phonePrimary) {
       promoCall.href = 'tel:' + contact.phonePrimary;
     }
-    if (promoWa && contact.whatsappNumber) {
-      promoWa.href = 'https://wa.me/' + contact.whatsappNumber + '?text=' + encodeURIComponent(next.whatsappMessage);
+    if (promoWa) {
+      promoWa.href = getWaUrl(next.waReason);
     }
 
     modal.classList.add('is-open');
@@ -93,9 +110,7 @@
     if (activePopup) {
       try {
         sessionStorage.setItem('sostt_popup_dismissed_' + activePopup.id, '1');
-      } catch (e) {
-        // Ignore storage errors in private browsing
-      }
+      } catch (e) {}
     }
   }
 
@@ -113,7 +128,6 @@
     }
   });
 
-  // Trigger after 3.5s delay or 35% scroll, whichever comes first
   if (popups.length > 0 && modal) {
     var timer = window.setTimeout(showPromoPopup, 3500);
     var onScrollTrigger = function () {
@@ -128,7 +142,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. Contact / Enquiry Form (Client-Side Validation, No Booking Implied)
+     4. Contact / Enquiry Form (Client-Side Validation, No Booking Implied)
      ------------------------------------------------------------------------ */
   var form = document.getElementById('enquiry-form');
   var statusBox = document.getElementById('form-status');
@@ -172,8 +186,8 @@
 
       if (!valid) return;
 
-      var waText = 'Namaste! Enquiry from ' + name + ' (' + phone + '). Interested in: ' + interest + (dates ? '. Travel dates: ' + dates : '') + '.';
-      var waUrl = 'https://wa.me/' + (contact.whatsappNumber || '919167083282') + '?text=' + encodeURIComponent(waText);
+      var waReason = interest + (dates ? ' (Dates: ' + dates + ')' : '') + ' — Name: ' + name + ', Phone: ' + phone;
+      var waUrl = getWaUrl(waReason);
 
       if (statusBox) {
         statusBox.hidden = false;

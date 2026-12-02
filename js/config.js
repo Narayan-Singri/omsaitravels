@@ -8,8 +8,14 @@ window.SITE_CONFIG = {
     phonePrimary: '9892540251',
     phoneSecondary: '9167083282',
     whatsappNumber: '919167083282',
-    whatsappDisplay: '9167083282',
     email: 'omsaitravels.laxman@gmail.com'
+  },
+
+  buildWhatsAppUrl: function (reason) {
+    var num = this.contact.whatsappNumber || '919167083282';
+    var cleanReason = reason || 'bus rental and tour packages';
+    var text = 'Hii Omsai Travels, Laxman I want to inquiry about ' + cleanReason;
+    return 'https://wa.me/' + num + '?text=' + encodeURIComponent(text);
   },
 
   /* Promo Popups (show one at a time; nearer date prioritized) */
@@ -20,7 +26,7 @@ window.SITE_CONFIG = {
       title: 'Ujjain & Omkareshwar Yatra',
       dates: 'Mid / Late December 2026',
       hook: 'Comfortable AC luxury coach from Maharashtra with guided darshan.',
-      whatsappMessage: 'Namaste! I would like to enquire about the Ujjain & Omkareshwar Yatra (Mid/Late December 2026).',
+      waReason: 'Ujjain & Omkareshwar Yatra (Mid/Late December 2026)',
       priority: 1
     },
     {
@@ -29,7 +35,7 @@ window.SITE_CONFIG = {
       title: 'Nepal Yatra Special',
       dates: 'February 2027',
       hook: 'Pashupatinath, Pokhara & Lumbini group tour with experienced tour managers.',
-      whatsappMessage: 'Namaste! I would like to enquire about the Nepal Yatra (February 2027).',
+      waReason: 'Nepal Trip (February 2027)',
       priority: 2
     }
   ]
