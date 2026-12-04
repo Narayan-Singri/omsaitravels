@@ -596,7 +596,7 @@ export default function App() {
 
                 <div className="locate-actions">
                   <a
-                    href="https://www.google.com/maps/search/?api=1&query=Shop+No.+206,+Sanjay+Gandhi+Nagar,+Opp.+Dhobi+Ghat,+Caves+Road,+Jogeshwari+East,+Mumbai+400060"
+                    href="https://www.google.com/maps/search/?api=1&query=19.1365921,72.8562738"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn btn-primary btn-sm"
@@ -630,7 +630,7 @@ export default function App() {
               <div className="card locate-map-card">
                 <iframe
                   title="Shree Om Sai Tours and Travels — Jogeshwari East, Mumbai Map"
-                  src="https://maps.google.com/maps?q=Shop+No.+206,+Sanjay+Gandhi+Nagar,+Opp.+Dhobi+Ghat,+Caves+Road,+Jogeshwari+East,+Mumbai+400060&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                  src="https://maps.google.com/maps?q=19.1365921,72.8562738&t=&z=17&ie=UTF8&iwloc=&output=embed"
                   className="locate-map-frame"
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
