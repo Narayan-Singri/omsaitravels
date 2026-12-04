@@ -4,7 +4,9 @@ import {
   FaBus,
   FaCar,
   FaCheck,
+  FaExternalLinkAlt,
   FaMapMarkedAlt,
+  FaMapMarkerAlt,
   FaPlane,
   FaSuitcaseRolling,
   FaTicketAlt,
@@ -211,6 +213,7 @@ export default function App() {
               <li><a href="#services">Services</a></li>
               <li><a href="#packages">Tour Packages</a></li>
               <li><a href="#contact">Contact</a></li>
+              <li><a href="#locate-us">Locate Us</a></li>
             </ul>
             <div className="icon-btn-group">
               <a href={`tel:${phonePrimary}`} className="icon-btn" aria-label="Call Us" title="Call Us">
@@ -250,6 +253,7 @@ export default function App() {
               <li><a href="#services" onClick={() => setMobileNavOpen(false)}>Services</a></li>
               <li><a href="#packages" onClick={() => setMobileNavOpen(false)}>Tour Packages</a></li>
               <li><a href="#contact" onClick={() => setMobileNavOpen(false)}>Contact &amp; Enquiry</a></li>
+              <li><a href="#locate-us" onClick={() => setMobileNavOpen(false)}>Locate Us</a></li>
             </ul>
             <div className="icon-btn-group">
               <button
@@ -564,6 +568,78 @@ export default function App() {
             </div>
           </div>
         </section>
+
+        {/* Locate Us Section (Address & Google Maps Preview) */}
+        <section id="locate-us" className="section">
+          <div className="container">
+            <div className="section-header" data-reveal>
+              <span className="eyebrow">Locate Us</span>
+              <h2 className="section-title">Visit Our Mumbai Office</h2>
+              <p className="section-desc">
+                Drop by our Jogeshwari (E) travel desk for custom tour planning, wedding coach bookings, and group enquiries.
+              </p>
+            </div>
+
+            <div className="locate-grid" data-reveal>
+              <div className="card locate-info-card">
+                <div>
+                  <div className="card-icon" aria-hidden="true">
+                    <FaMapMarkerAlt />
+                  </div>
+                  <h3 className="card-title">Shree Om Sai Tours &amp; Travels</h3>
+                  <address className="locate-address">
+                    Shop No. 206, Sanjay Gandhi Nagar,<br />
+                    Opp. Dhobi Ghat, Caves Road,<br />
+                    Jogeshwari (E), Mumbai - 400060
+                  </address>
+                </div>
+
+                <div className="locate-actions">
+                  <a
+                    href="https://www.google.com/maps/search/?api=1&query=Shop+No.+206,+Sanjay+Gandhi+Nagar,+Opp.+Dhobi+Ghat,+Caves+Road,+Jogeshwari+East,+Mumbai+400060"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-primary btn-sm"
+                  >
+                    <FaExternalLinkAlt aria-hidden="true" />
+                    <span>Open in Google Maps</span>
+                  </a>
+                  <a
+                    href={`tel:${phonePrimary}`}
+                    className="action-pill action-pill-phone"
+                    aria-label="Call Office"
+                    title="Call Office"
+                  >
+                    <span className="action-pill-icon"><PhoneIcon size={20} /></span>
+                    <span className="action-pill-label">Phone</span>
+                  </a>
+                  <a
+                    href={SITE_CONFIG.buildWhatsAppUrl('visiting your Jogeshwari office / travel enquiry')}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="action-pill action-pill-wa"
+                    aria-label="WhatsApp Office"
+                    title="WhatsApp Office"
+                  >
+                    <span className="action-pill-icon"><WhatsAppIcon size={20} /></span>
+                    <span className="action-pill-label">WhatsApp</span>
+                  </a>
+                </div>
+              </div>
+
+              <div className="card locate-map-card">
+                <iframe
+                  title="Shree Om Sai Tours and Travels — Jogeshwari East, Mumbai Map"
+                  src="https://maps.google.com/maps?q=Shop+No.+206,+Sanjay+Gandhi+Nagar,+Opp.+Dhobi+Ghat,+Caves+Road,+Jogeshwari+East,+Mumbai+400060&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                  className="locate-map-frame"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                />
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
 
       {/* Footer */}
@@ -586,6 +662,7 @@ export default function App() {
                 <li><a href="#services">Services</a></li>
                 <li><a href="#packages">Tour Packages</a></li>
                 <li><a href="#contact">Contact</a></li>
+                <li><a href="#locate-us">Locate Us</a></li>
               </ul>
             </div>
             <div>

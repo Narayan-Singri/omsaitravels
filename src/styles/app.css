@@ -1518,6 +1518,61 @@ p {
 .footer-icon-wa {
   border: 1.5px solid #22C55E;
 }
+/* Locate Us Section (Address + Google Maps Preview) */
+.locate-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+  align-items: stretch;
+}
+
+@media (min-width: 900px) {
+  .locate-grid {
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: var(--space-6);
+  }
+}
+
+.locate-info-card {
+  justify-content: space-between;
+}
+
+.locate-address {
+  font-style: normal;
+  font-size: var(--text-base);
+  line-height: 1.7;
+  color: var(--color-ink-muted);
+  margin-bottom: var(--space-4);
+}
+
+.locate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.locate-map-card {
+  padding: 0;
+  overflow: hidden;
+  min-height: 280px;
+}
+
+.locate-map-frame {
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  border: 0;
+  display: block;
+}
+
+@media (min-width: 900px) {
+  .locate-map-card,
+  .locate-map-frame {
+    min-height: 340px;
+  }
+}
+
 .site-footer {
   background-color: var(--color-ink);
   color: rgba(255, 255, 255, 0.85);
