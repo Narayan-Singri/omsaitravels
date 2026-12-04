@@ -596,22 +596,13 @@ export default function App() {
 
                 <div className="locate-actions">
                   <a
-                    href="https://www.google.com/maps/search/?api=1&query=%E0%A4%B6%E0%A5%8D%E0%A4%B0%E0%A5%80+%E0%A4%93%E0%A4%AE+%E0%A4%B8%E0%A4%BE%E0%A4%88+%E0%A4%9F%E0%A5%8D%E0%A4%B0%E0%A5%85%E0%A4%B5%E0%A5%8D%E0%A4%B9%E0%A4%B2%E0%A5%8D%E0%A4%B8,+Jogeshwari+East,+Mumbai+400060"
+                    href="https://www.google.com/maps/search/?api=1&query=19.1365921,72.8562738"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn btn-primary btn-sm"
                   >
                     <FaExternalLinkAlt aria-hidden="true" />
                     <span>Open in Google Maps</span>
-                  </a>
-                  <a
-                    href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=19.1365921,72.8562738&heading=151.96&pitch=8.14&fov=75"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-outline btn-sm"
-                  >
-                    <FaMapMarkerAlt aria-hidden="true" />
-                    <span>Street View</span>
                   </a>
                   <a
                     href={`tel:${phonePrimary}`}
@@ -639,7 +630,7 @@ export default function App() {
               <div className="card locate-map-card">
                 <iframe
                   title="Shree Om Sai Tours and Travels — Jogeshwari East, Mumbai Map"
-                  src="https://maps.google.com/maps?q=%E0%A4%B6%E0%A5%8D%E0%A4%B0%E0%A5%80+%E0%A4%93%E0%A4%AE+%E0%A4%B8%E0%A4%BE%E0%A4%88+%E0%A4%9F%E0%A5%8D%E0%A4%B0%E0%A5%85%E0%A4%B5%E0%A5%8D%E0%A4%B9%E0%A4%B2%E0%A5%8D%E0%A4%B8,+Jogeshwari+East,+Mumbai+400060&ll=19.1365921,72.8562738&z=18&output=embed"
+                  src="https://maps.google.com/maps?q=19.1365921,72.8562738&t=&z=17&ie=UTF8&iwloc=&output=embed"
                   className="locate-map-frame"
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
