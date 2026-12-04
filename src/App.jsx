@@ -429,7 +429,7 @@ export default function App() {
                   >
                     <img
                       src={pkg.image}
-                      alt={pkg.title}
+                      alt={`${pkg.title} luxury AC bus tour from Mumbai, Maharashtra`}
                       width="800"
                       height="600"
                       loading="lazy"
@@ -486,7 +486,7 @@ export default function App() {
                   >
                     <img
                       src={pkg.image}
-                      alt={pkg.title}
+                      alt={`${pkg.title} luxury AC bus tour from Mumbai, Maharashtra`}
                       width="800"
                       height="600"
                       loading="lazy"
@@ -651,7 +651,7 @@ export default function App() {
                 Shree Om Sai Tours &amp; Travels
               </h3>
               <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: 'var(--text-sm)' }}>
-                30+ years of trusted bus rentals, ticketing, and Pan-India tour packages. 1,000,000+ happy customers.
+                30+ years of trusted luxury AC bus rentals, ticketing, and Pan-India yatra packages from Jogeshwari East, Mumbai &amp; Maharashtra. 1,000,000+ happy customers.
               </p>
             </div>
             <div>
@@ -694,7 +694,7 @@ export default function App() {
             <span>
               For Digital Solutions call <a href="tel:+919967097251">+91 9967097251</a>
             </span>
-            <span>Maharashtra, India</span>
+            <span>Jogeshwari (E), Mumbai · Maharashtra, India</span>
           </div>
         </div>
       </footer>

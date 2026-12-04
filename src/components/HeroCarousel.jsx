@@ -8,12 +8,12 @@ const SLIDES = [
     id: 'travel-motto',
     type: 'image',
     image: 'assets/images/hero-india-abstract.jpg',
-    alt: 'Abstract Indian travel landmarks featuring Taj Mahal, Qutub Minar, beaches, mountains, luxury bus and car',
+    alt: 'Shree Om Sai Tours & Travels Mumbai — luxury AC bus yatra Maharashtra and Pan-India landmarks',
     badge: '30+ Years in Business · 1,000,000+ Happy Customers',
     badgeClass: 'badge-yellow',
-    title: 'Your Trusted Travel Partner Across India',
+    title: 'Your Trusted Travel Partner in Mumbai & Across India',
     subtitle:
-      'From grand weddings and school/college picnics to Pan-India pilgrimage & leisure tours — travel in comfort with our signature push-back captain-seat coaches.',
+      'From grand weddings and school/college picnics in Jogeshwari East & Mumbai to luxury AC bus yatras across Maharashtra & India.',
     waReason: 'bus rental and tour packages',
     showEmail: true
   },
@@ -21,12 +21,12 @@ const SLIDES = [
     id: 'nepal-trip',
     type: 'image',
     image: 'assets/images/hero-nepal.jpg',
-    alt: 'Scenic Himalayan peaks, Pokhara lake and temple rooftops in Nepal at golden hour',
+    alt: 'Nepal tour package from Mumbai — Himalayan peaks and Pokhara lake at golden hour',
     badge: 'Upcoming · Limited Seats · February 2027',
     badgeClass: 'badge-purple',
     title: 'Nepal Yatra Special',
     subtitle:
-      'Pashupatinath Temple, Pokhara valley, and Lumbini group tour with comfortable transport and experienced tour managers.',
+      'Pashupatinath Temple, Pokhara valley, and Lumbini group tour from Mumbai & Maharashtra with experienced tour managers.',
     waReason: 'Nepal Trip (February 2027)',
     showEmail: false
   },
@@ -34,12 +34,12 @@ const SLIDES = [
     id: 'ujjain-trip',
     type: 'image',
     image: 'assets/images/hero-ujjain.jpg',
-    alt: 'Sacred riverside temple spires and glowing ghats in Ujjain and Omkareshwar at twilight',
+    alt: 'Ujjain Omkareshwar tour package from Mumbai — sacred riverside ghats at twilight',
     badge: 'Upcoming · Limited Seats · Mid / Late Dec 2026',
     badgeClass: 'badge-red',
     title: 'Ujjain & Omkareshwar Yatra',
     subtitle:
-      'Sacred Mahakaleshwar & Omkareshwar Jyotirlinga darshan by luxury AC coach from Maharashtra.',
+      'Sacred Mahakaleshwar & Omkareshwar Jyotirlinga darshan by luxury AC coach from Mumbai & Maharashtra.',
     waReason: 'Ujjain & Omkareshwar Yatra (Mid/Late December 2026)',
     showEmail: false
   },
