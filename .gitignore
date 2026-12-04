@@ -14,6 +14,11 @@ desktop.ini
 node_modules/
 dist/
 
+# Environment / Secrets
+.env
+.env.*
+!.env.example
+
 # Local-only / temp
 *.log
 tmp/
