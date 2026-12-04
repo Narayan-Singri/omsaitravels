@@ -60,4 +60,5 @@ Marketing and enquiry website for **Shree Om Sai Tours & Travels** (25+ years in
 - 2026-12-04 — Frontend Coder Node — Updated Google Maps marker & Open in Maps link in `#locate-us` to exact coordinates `19.1365921,72.8562738` while keeping the displayed address text unchanged — commit dd00632.
 - 2026-12-04 — Version Management Node — Pushed `main` and milestone tags to GitHub (`https://github.com/Narayan-Singri/omsaitravels.git`) — commit 6fd6fd8.
 - 2026-12-04 — Frontend Coder Node — Optimized `index.html` SEO (title, description, keywords, canonical, Open Graph, Twitter Card) and added `public/robots.txt` + `public/sitemap.xml` for `https://omsaitravels.world` — commit 1b33958.
-- 2026-12-04 — Frontend Coder Node — Enhanced Local SEO with Schema.org `TravelAgency` JSON-LD, Mumbai/Maharashtra local keywords, H1/alt/footer location context, and pushed to `origin main`.
+- 2026-12-04 — Frontend Coder Node — Enhanced Local SEO with Schema.org `TravelAgency` JSON-LD, Mumbai/Maharashtra local keywords, H1/alt/footer location context, and pushed to `origin main` — commit 4b68e01.
+- 2026-12-04 — Frontend Coder Node — Added transparent Om + highway-swoosh favicon (`public/favicon.ico`, `public/favicon.png`, `public/apple-touch-icon.png`) linked in `index.html` and pushed to `origin main`.
